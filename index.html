@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width,initial-scale=1">
   <meta name="theme-color" content="#173b2f">
-  <meta name="description" content="Study MLIR with 20 worked lessons, 69 Field Manual chapters, interactive labs, a searchable C++ API reference and LLVM sources.">
+  <meta name="description" content="Study MLIR with 20 worked lessons, 87 Field Manual chapters including a TableGen tutorial, interactive labs, a searchable C++ API reference and LLVM sources.">
   <title>The MLIR Handbook · Compiler Atlas</title>
   <link rel="icon" href="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAEAAAABACAYAAACqaXHeAAACKklEQVR4nO2bUUoDMRCGo3gM8UUQxFfxFPrmCXoCwQv0AoIn8AS+6Smkr0Uo9KX0Hvo0kB0m2Ukymcmm+d62u03yf67NDOw6NxgMBgMb1h8vf9ZrOLOYlAq+Xr2brEV1Uu5fXFOGykS5t7qGiGoTSP5/1xQhPnDtHzZpGWKDaf+iS4koHsR6KysVkf1l6+CYXBHJX2otOEWKDNaFSwhNwRERvWCpwTExEeSJXoJTYBmTg56DY0DEufVCrBkCrBdgzRBgvQBrTmobpOqB2UqpBxnJhRA5yMJEcPuB7pqhzfbovt8+ZZuhx9dnMvT93SV3nqpstkfyc46I6AWh4BgrEaHgmJgI8gQ3OEZDBDd0CCxjcpAbnEJaRmlwDIi4EB3VAxZcIkI6NEU1AUCOCI3gQHUBgB+KkqEZ2kdNgI9/V1gFB0ybIevwzglvg61D1QOzlVIPMpILIYqlieD2A8nNUOsi9ruD+/36kW2Gbp8eyNDXN1fceaqy3x3IzzkioheEgmOsRISCY2IiyBPc4BgNEdzQIbCMyUFucAppGaXBMSCiWiUICy4RIR2aonopnCNCIzig1gv4oSgZmqF9TJoh/66wCg6YNkPW4Z0T3gZbh6oHZiulHmQkF0IUSxPB7QeSm6HWRaQ0Qs4VPinaiozU0D4iz9taiSgJDog+ea0hQiK0T7Xn8KVlSAcHqr+RUSKiVmgftXdzUkRoBAdM3tSiZGiGboZWttHBKfMPv8n0JV/ME2UAAAAASUVORK5CYII=" type="image/png">
   <style>
@@ -3446,15 +3446,15 @@ h1,h2,h3{line-height:1.08;letter-spacing:-.02em;text-wrap:balance}
 <div class="top">
   <a class="brand" href="#/manual/start">MLIR Field Manual</a>
   <span class="meta"><a href="#/api">Core API reference</a> · Embedded sources · llvm-project <a href="#/source/mlir">@b932bf5</a></span>
-  <div class="meter"><span id="mtxt">0 of 69 learned</span><span class="bar"><i id="mbar"></i></span></div>
+  <div class="meter"><span id="mtxt">0 of 87 learned</span><span class="bar"><i id="mbar"></i></span></div>
 </div>
 <div class="hero">
   <div>
     <h1>MLIR, from the IR core to every dialect</h1>
-    <p class="lede">69 chapters, ordered so each builds on the last. Each one explains a feature, shows it in MLIR and C++, and links to the exact header, implementation and lit tests in llvm-project that define it.</p>
+    <p class="lede">87 chapters with worked examples and links to LLVM source code and tests. Start with the IR core or try the <a href="#/manual/tablegen">TableGen tutorial</a> before defining your first dialect.</p>
     <div class="stats">
-      <div><b>69</b>chapters</div>
-      <div><b>682</b>source and test links</div>
+      <div><b>87</b>chapters</div>
+      <div><b>698</b>source and test links</div>
       <div><b>48</b>in-tree dialects</div>
     </div>
     <p class="how"><b>How to study.</b> Read a chapter, open its <b>Read the source</b> links side by side, then try the checkpoint without looking. Tick <b>I can explain this</b> when you can teach it; progress stays in this browser. Search and level filters are in the contents panel.</p>
@@ -3501,7 +3501,7 @@ h1,h2,h3{line-height:1.08;letter-spacing:-.02em;text-wrap:balance}
 .nav .hide{display:none}
 @media (max-width:900px){.layout{grid-template-columns:minmax(0,1fr)}.side{position:static;max-height:none;padding-bottom:10px}.partrow{display:flex;overflow-x:auto}}
 </style>
-<div class="partrow scroll" aria-label="Parts"><a href="#/manual/start">Orientation</a><a href="#/manual/ir-model">The IR core</a><a href="#/manual/ods-dialects">Defining dialects</a><a href="#/manual/x-fold">Transformation infrastructure</a><a href="#/manual/d-landscape">Dialects and code generation</a><a href="#/manual/t-optest">Tools, bindings and mastery</a></div>
+<div class="partrow scroll" aria-label="Parts"><a href="#/manual/start">Orientation</a><a href="#/manual/ir-model">The IR core</a><a href="#/manual/tablegen">TableGen tutorial</a><a href="#/manual/ods-dialects">Defining dialects</a><a href="#/manual/x-fold">Transformation infrastructure</a><a href="#/manual/d-landscape">Dialects and code generation</a><a href="#/manual/t-optest">Tools, bindings and mastery</a></div>
 <div class="layout">
 <aside class="side">
   <details id="tocd" open>
@@ -3512,7 +3512,28 @@ h1,h2,h3{line-height:1.08;letter-spacing:-.02em;text-wrap:balance}
       <button type="button" data-l="" aria-pressed="true">All</button><button type="button" data-l="f">Foundations</button><button type="button" data-l="p">Practitioner</button><button type="button" data-l="e">Expert</button><button type="button" data-l="s">SME</button><button type="button" data-l="todo">Not learned</button>
     </div>
     <div class="qinfo" id="qinfo" aria-live="polite"></div>
-    <ol class="nav" id="nav"><li class="np"><a class="pt" href="#/manual/start">0 · Orientation</a><ol><li data-id="start"><a href="#/manual/start"><span class="lv lv-f" title="Level f"></span>What MLIR is, in one page</a></li><li data-id="roadmap"><a href="#/manual/roadmap"><span class="lv lv-f" title="Level f"></span>A study roadmap to subject-matter expert</a></li><li data-id="build"><a href="#/manual/build"><span class="lv lv-f" title="Level f"></span>Building MLIR and finding your way around the repo</a></li></ol></li><li class="np"><a class="pt" href="#/manual/ir-model">I · The IR core</a><ol><li data-id="ir-model"><a href="#/manual/ir-model"><span class="lv lv-f" title="Level f"></span>The structural model: operations, regions, blocks</a></li><li data-id="ir-ops"><a href="#/manual/ir-ops"><span class="lv lv-f" title="Level f"></span>Operations in C++: Operation*, Op classes and OperationName</a></li><li data-id="ir-regions"><a href="#/manual/ir-regions"><span class="lv lv-f" title="Level f"></span>Regions, region kinds, dominance and isolation</a></li><li data-id="ir-values"><a href="#/manual/ir-values"><span class="lv lv-f" title="Level f"></span>Values and use-def chains</a></li><li data-id="ir-types"><a href="#/manual/ir-types"><span class="lv lv-f" title="Level f"></span>Types and the builtin type system</a></li><li data-id="ir-attrs"><a href="#/manual/ir-attrs"><span class="lv lv-f" title="Level f"></span>Attributes: compile-time constant data</a></li><li data-id="ir-props"><a href="#/manual/ir-props"><span class="lv lv-p" title="Level p"></span>Properties: inherent data stored inline</a></li><li data-id="ir-locs"><a href="#/manual/ir-locs"><span class="lv lv-f" title="Level f"></span>Locations and debug information</a></li><li data-id="ir-symbols"><a href="#/manual/ir-symbols"><span class="lv lv-p" title="Level p"></span>Symbols and symbol tables</a></li><li data-id="ir-affine"><a href="#/manual/ir-affine"><span class="lv lv-p" title="Level p"></span>Affine maps, integer sets and the Presburger library</a></li><li data-id="ir-builtin"><a href="#/manual/ir-builtin"><span class="lv lv-f" title="Level f"></span>The builtin dialect</a></li><li data-id="ir-asm"><a href="#/manual/ir-asm"><span class="lv lv-p" title="Level p"></span>Parsing, printing and custom assembly</a></li><li data-id="ir-bytecode"><a href="#/manual/ir-bytecode"><span class="lv lv-e" title="Level e"></span>The bytecode format</a></li><li data-id="ir-threading"><a href="#/manual/ir-threading"><span class="lv lv-e" title="Level e"></span>MLIRContext, uniquing, TypeID and threading</a></li></ol></li><li class="np"><a class="pt" href="#/manual/ods-dialects">II · Defining dialects</a><ol><li data-id="ods-dialects"><a href="#/manual/ods-dialects"><span class="lv lv-p" title="Level p"></span>Dialects, the registry, extensions and lazy loading</a></li><li data-id="ods-ops"><a href="#/manual/ods-ops"><span class="lv lv-p" title="Level p"></span>ODS: defining operations in TableGen</a></li><li data-id="ods-asm"><a href="#/manual/ods-asm"><span class="lv lv-p" title="Level p"></span>Declarative assembly formats</a></li><li data-id="ods-attrtype"><a href="#/manual/ods-attrtype"><span class="lv lv-p" title="Level p"></span>Defining attributes, types and enums</a></li><li data-id="ods-constraints"><a href="#/manual/ods-constraints"><span class="lv lv-p" title="Level p"></span>Constraints and predicates</a></li><li data-id="ods-traits"><a href="#/manual/ods-traits"><span class="lv lv-p" title="Level p"></span>Traits</a></li><li data-id="ods-interfaces"><a href="#/manual/ods-interfaces"><span class="lv lv-p" title="Level p"></span>Interfaces: the key to dialect-agnostic transforms</a></li><li data-id="ods-effects"><a href="#/manual/ods-effects"><span class="lv lv-e" title="Level e"></span>Side effects and speculation</a></li><li data-id="ods-irdl"><a href="#/manual/ods-irdl"><span class="lv lv-e" title="Level e"></span>IRDL, extensible dialects and dynamic definitions</a></li></ol></li><li class="np"><a class="pt" href="#/manual/x-fold">III · Transformation infrastructure</a><ol><li data-id="x-fold"><a href="#/manual/x-fold"><span class="lv lv-p" title="Level p"></span>Folding and canonicalization</a></li><li data-id="x-patterns"><a href="#/manual/x-patterns"><span class="lv lv-p" title="Level p"></span>Pattern rewriting and rewrite drivers</a></li><li data-id="x-drr"><a href="#/manual/x-drr"><span class="lv lv-p" title="Level p"></span>Declarative rewrite rules (DRR)</a></li><li data-id="x-pdl"><a href="#/manual/x-pdl"><span class="lv lv-e" title="Level e"></span>PDL, PDL interpreter and PDLL</a></li><li data-id="x-conversion"><a href="#/manual/x-conversion"><span class="lv lv-e" title="Level e"></span>Dialect conversion</a></li><li data-id="x-passes"><a href="#/manual/x-passes"><span class="lv lv-p" title="Level p"></span>The pass infrastructure</a></li><li data-id="x-catalog"><a href="#/manual/x-catalog"><span class="lv lv-p" title="Level p"></span>The dialect-independent passes</a></li><li data-id="x-inliner"><a href="#/manual/x-inliner"><span class="lv lv-e" title="Level e"></span>The inliner</a></li><li data-id="x-analyses"><a href="#/manual/x-analyses"><span class="lv lv-e" title="Level e"></span>Analyses</a></li><li data-id="x-dataflow"><a href="#/manual/x-dataflow"><span class="lv lv-e" title="Level e"></span>The dataflow analysis framework</a></li><li data-id="x-diag"><a href="#/manual/x-diag"><span class="lv lv-p" title="Level p"></span>Diagnostics and testing them</a></li><li data-id="x-remarks"><a href="#/manual/x-remarks"><span class="lv lv-e" title="Level e"></span>Optimization remarks</a></li><li data-id="x-actions"><a href="#/manual/x-actions"><span class="lv lv-s" title="Level s"></span>Actions, debug counters and the debugger hook</a></li></ol></li><li class="np"><a class="pt" href="#/manual/d-landscape">IV · Dialects and code generation</a><ol><li data-id="d-landscape"><a href="#/manual/d-landscape"><span class="lv lv-p" title="Level p"></span>The dialect landscape and progressive lowering</a></li><li data-id="d-core"><a href="#/manual/d-core"><span class="lv lv-f" title="Level f"></span>func, arith, math, index, complex, cf and ub</a></li><li data-id="d-scf"><a href="#/manual/d-scf"><span class="lv lv-f" title="Level f"></span>scf: structured control flow</a></li><li data-id="d-affine"><a href="#/manual/d-affine"><span class="lv lv-p" title="Level p"></span>affine: polyhedral-friendly loops</a></li><li data-id="d-memref"><a href="#/manual/d-memref"><span class="lv lv-f" title="Level f"></span>memref: buffers, layouts and views</a></li><li data-id="d-tensor"><a href="#/manual/d-tensor"><span class="lv lv-p" title="Level p"></span>tensor: value-semantic n-d arrays</a></li><li data-id="d-vector"><a href="#/manual/d-vector"><span class="lv lv-e" title="Level e"></span>vector: virtual vectors, masks and scalable SIMD</a></li><li data-id="d-linalg"><a href="#/manual/d-linalg"><span class="lv lv-e" title="Level e"></span>linalg: structured operations</a></li><li data-id="d-tiling"><a href="#/manual/d-tiling"><span class="lv lv-e" title="Level e"></span>Tiling, fusion and vectorization in practice</a></li><li data-id="d-bufferization"><a href="#/manual/d-bufferization"><span class="lv lv-e" title="Level e"></span>Bufferization: from tensors to memrefs</a></li><li data-id="d-transform"><a href="#/manual/d-transform"><span class="lv lv-e" title="Level e"></span>The transform dialect</a></li><li data-id="d-sparse"><a href="#/manual/d-sparse"><span class="lv lv-s" title="Level s"></span>sparse_tensor: the sparse compiler</a></li><li data-id="d-tosa"><a href="#/manual/d-tosa"><span class="lv lv-p" title="Level p"></span>tosa, ml_program, shape and quant: the ML front door</a></li><li data-id="d-gpu"><a href="#/manual/d-gpu"><span class="lv lv-e" title="Level e"></span>GPU compilation: gpu, nvvm, rocdl, xevm, nvgpu, amdgpu, xegpu</a></li><li data-id="d-spirv"><a href="#/manual/d-spirv"><span class="lv lv-e" title="Level e"></span>spirv: Vulkan, OpenCL and SPIR-V binaries</a></li><li data-id="d-llvm"><a href="#/manual/d-llvm"><span class="lv lv-e" title="Level e"></span>llvm: the LLVM dialect, lowering and translation</a></li><li data-id="d-emitc"><a href="#/manual/d-emitc"><span class="lv lv-e" title="Level e"></span>emitc: generating C and C++</a></li><li data-id="d-parallel"><a href="#/manual/d-parallel"><span class="lv lv-e" title="Level e"></span>Parallel and distributed: omp, acc, async, mpi, shard</a></li><li data-id="d-hw"><a href="#/manual/d-hw"><span class="lv lv-s" title="Level s"></span>CPU hardware dialects: arm_neon, arm_sve, arm_sme, x86, vcix</a></li><li data-id="d-misc"><a href="#/manual/d-misc"><span class="lv lv-s" title="Level s"></span>Infrastructure dialects: dlti, ptr, smt, wasmssa, irdl, pdl</a></li><li data-id="d-atlas"><a href="#/manual/d-atlas"><span class="lv lv-p" title="Level p"></span>The dialect atlas</a></li></ol></li><li class="np"><a class="pt" href="#/manual/t-optest">V · Tools, bindings and mastery</a><ol><li data-id="t-optest"><a href="#/manual/t-optest"><span class="lv lv-f" title="Level f"></span>mlir-opt and lit/FileCheck testing</a></li><li data-id="t-tools"><a href="#/manual/t-tools"><span class="lv lv-p" title="Level p"></span>The rest of the toolbox</a></li><li data-id="t-exec"><a href="#/manual/t-exec"><span class="lv lv-p" title="Level p"></span>Running code: ExecutionEngine and runtime libraries</a></li><li data-id="t-python"><a href="#/manual/t-python"><span class="lv lv-p" title="Level p"></span>Python bindings</a></li><li data-id="t-capi"><a href="#/manual/t-capi"><span class="lv lv-e" title="Level e"></span>The C API</a></li><li data-id="t-outoftree"><a href="#/manual/t-outoftree"><span class="lv lv-p" title="Level p"></span>Out-of-tree projects, plugins and CMake</a></li><li data-id="t-toy"><a href="#/manual/t-toy"><span class="lv lv-p" title="Level p"></span>The Toy tutorial, chapter by chapter</a></li><li data-id="t-contrib"><a href="#/manual/t-contrib"><span class="lv lv-s" title="Level s"></span>Working upstream and reading the rationale</a></li><li data-id="t-capstone"><a href="#/manual/t-capstone"><span class="lv lv-s" title="Level s"></span>Capstone exercises</a></li></ol></li></ol>
+    <ol class="nav" id="nav"><li class="np"><a class="pt" href="#/manual/start">0 · Orientation</a><ol><li data-id="start"><a href="#/manual/start"><span class="lv lv-f" title="Level f"></span>What MLIR is, in one page</a></li><li data-id="roadmap"><a href="#/manual/roadmap"><span class="lv lv-f" title="Level f"></span>A study roadmap to subject-matter expert</a></li><li data-id="build"><a href="#/manual/build"><span class="lv lv-f" title="Level f"></span>Building MLIR and finding your way around the repo</a></li></ol></li><li class="np"><a class="pt" href="#/manual/ir-model">I · The IR core</a><ol><li data-id="ir-model"><a href="#/manual/ir-model"><span class="lv lv-f" title="Level f"></span>The structural model: operations, regions, blocks</a></li><li data-id="ir-ops"><a href="#/manual/ir-ops"><span class="lv lv-f" title="Level f"></span>Operations in C++: Operation*, Op classes and OperationName</a></li><li data-id="ir-regions"><a href="#/manual/ir-regions"><span class="lv lv-f" title="Level f"></span>Regions, region kinds, dominance and isolation</a></li><li data-id="ir-values"><a href="#/manual/ir-values"><span class="lv lv-f" title="Level f"></span>Values and use-def chains</a></li><li data-id="ir-types"><a href="#/manual/ir-types"><span class="lv lv-f" title="Level f"></span>Types and the builtin type system</a></li><li data-id="ir-attrs"><a href="#/manual/ir-attrs"><span class="lv lv-f" title="Level f"></span>Attributes: compile-time constant data</a></li><li data-id="ir-props"><a href="#/manual/ir-props"><span class="lv lv-p" title="Level p"></span>Properties: inherent data stored inline</a></li><li data-id="ir-locs"><a href="#/manual/ir-locs"><span class="lv lv-f" title="Level f"></span>Locations and debug information</a></li><li data-id="ir-symbols"><a href="#/manual/ir-symbols"><span class="lv lv-p" title="Level p"></span>Symbols and symbol tables</a></li><li data-id="ir-affine"><a href="#/manual/ir-affine"><span class="lv lv-p" title="Level p"></span>Affine maps, integer sets and the Presburger library</a></li><li data-id="ir-builtin"><a href="#/manual/ir-builtin"><span class="lv lv-f" title="Level f"></span>The builtin dialect</a></li><li data-id="ir-asm"><a href="#/manual/ir-asm"><span class="lv lv-p" title="Level p"></span>Parsing, printing and custom assembly</a></li><li data-id="ir-bytecode"><a href="#/manual/ir-bytecode"><span class="lv lv-e" title="Level e"></span>The bytecode format</a></li><li data-id="ir-threading"><a href="#/manual/ir-threading"><span class="lv lv-e" title="Level e"></span>MLIRContext, uniquing, TypeID and threading</a></li></ol></li>
+<li class="np"><a class="pt" href="#/manual/tablegen">TableGen tutorial</a><ol>
+<li data-id="tablegen"><a href="#/manual/tablegen"><span class="lv lv-f" title="Foundations"></span>What is TableGen good for?</a></li>
+<li data-id="tablegen-prerequisites"><a href="#/manual/tablegen-prerequisites"><span class="lv lv-f" title="Foundations"></span>Prerequisites and llvm-tblgen</a></li>
+<li data-id="tablegen-introduction"><a href="#/manual/tablegen-introduction"><span class="lv lv-f" title="Foundations"></span>Introduction to TableGen</a></li>
+<li data-id="tablegen-records"><a href="#/manual/tablegen-records"><span class="lv lv-f" title="Foundations"></span>Terminology, classes and defs</a></li>
+<li data-id="tablegen-templates"><a href="#/manual/tablegen-templates"><span class="lv lv-f" title="Foundations"></span>Templates and inheritance</a></li>
+<li data-id="tablegen-types"><a href="#/manual/tablegen-types"><span class="lv lv-f" title="Foundations"></span>Types and unset values</a></li>
+<li data-id="tablegen-multiclasses"><a href="#/manual/tablegen-multiclasses"><span class="lv lv-p" title="Practitioner"></span>Multiclasses and defm</a></li>
+<li data-id="tablegen-preprocessing"><a href="#/manual/tablegen-preprocessing"><span class="lv lv-f" title="Foundations"></span>Preprocessing and includes</a></li>
+<li data-id="tablegen-bang-operators"><a href="#/manual/tablegen-bang-operators"><span class="lv lv-f" title="Foundations"></span>Introduction to bang operators</a></li>
+<li data-id="tablegen-setup"><a href="#/manual/tablegen-setup"><span class="lv lv-f" title="Foundations"></span>Setting up the operator examples</a></li>
+<li data-id="tablegen-unary"><a href="#/manual/tablegen-unary"><span class="lv lv-p" title="Practitioner"></span>Unary operators and shifts</a></li>
+<li data-id="tablegen-binary"><a href="#/manual/tablegen-binary"><span class="lv lv-p" title="Practitioner"></span>Binary operators and comparisons</a></li>
+<li data-id="tablegen-strings"><a href="#/manual/tablegen-strings"><span class="lv lv-p" title="Practitioner"></span>String operators</a></li>
+<li data-id="tablegen-lists"><a href="#/manual/tablegen-lists"><span class="lv lv-p" title="Practitioner"></span>List operators</a></li>
+<li data-id="tablegen-subst"><a href="#/manual/tablegen-subst"><span class="lv lv-p" title="Practitioner"></span>Record substitution with !subst</a></li>
+<li data-id="tablegen-dags"><a href="#/manual/tablegen-dags"><span class="lv lv-p" title="Practitioner"></span>DAG operators</a></li>
+<li data-id="tablegen-paste"><a href="#/manual/tablegen-paste"><span class="lv lv-p" title="Practitioner"></span>The paste operator (#)</a></li>
+<li data-id="tablegen-conclusion"><a href="#/manual/tablegen-conclusion"><span class="lv lv-p" title="Practitioner"></span>From TableGen to MLIR operations</a></li>
+</ol></li>
+<li class="np"><a class="pt" href="#/manual/ods-dialects">II · Defining dialects</a><ol><li data-id="ods-dialects"><a href="#/manual/ods-dialects"><span class="lv lv-p" title="Level p"></span>Dialects, the registry, extensions and lazy loading</a></li><li data-id="ods-ops"><a href="#/manual/ods-ops"><span class="lv lv-p" title="Level p"></span>ODS: defining operations in TableGen</a></li><li data-id="ods-asm"><a href="#/manual/ods-asm"><span class="lv lv-p" title="Level p"></span>Declarative assembly formats</a></li><li data-id="ods-attrtype"><a href="#/manual/ods-attrtype"><span class="lv lv-p" title="Level p"></span>Defining attributes, types and enums</a></li><li data-id="ods-constraints"><a href="#/manual/ods-constraints"><span class="lv lv-p" title="Level p"></span>Constraints and predicates</a></li><li data-id="ods-traits"><a href="#/manual/ods-traits"><span class="lv lv-p" title="Level p"></span>Traits</a></li><li data-id="ods-interfaces"><a href="#/manual/ods-interfaces"><span class="lv lv-p" title="Level p"></span>Interfaces: the key to dialect-agnostic transforms</a></li><li data-id="ods-effects"><a href="#/manual/ods-effects"><span class="lv lv-e" title="Level e"></span>Side effects and speculation</a></li><li data-id="ods-irdl"><a href="#/manual/ods-irdl"><span class="lv lv-e" title="Level e"></span>IRDL, extensible dialects and dynamic definitions</a></li></ol></li><li class="np"><a class="pt" href="#/manual/x-fold">III · Transformation infrastructure</a><ol><li data-id="x-fold"><a href="#/manual/x-fold"><span class="lv lv-p" title="Level p"></span>Folding and canonicalization</a></li><li data-id="x-patterns"><a href="#/manual/x-patterns"><span class="lv lv-p" title="Level p"></span>Pattern rewriting and rewrite drivers</a></li><li data-id="x-drr"><a href="#/manual/x-drr"><span class="lv lv-p" title="Level p"></span>Declarative rewrite rules (DRR)</a></li><li data-id="x-pdl"><a href="#/manual/x-pdl"><span class="lv lv-e" title="Level e"></span>PDL, PDL interpreter and PDLL</a></li><li data-id="x-conversion"><a href="#/manual/x-conversion"><span class="lv lv-e" title="Level e"></span>Dialect conversion</a></li><li data-id="x-passes"><a href="#/manual/x-passes"><span class="lv lv-p" title="Level p"></span>The pass infrastructure</a></li><li data-id="x-catalog"><a href="#/manual/x-catalog"><span class="lv lv-p" title="Level p"></span>The dialect-independent passes</a></li><li data-id="x-inliner"><a href="#/manual/x-inliner"><span class="lv lv-e" title="Level e"></span>The inliner</a></li><li data-id="x-analyses"><a href="#/manual/x-analyses"><span class="lv lv-e" title="Level e"></span>Analyses</a></li><li data-id="x-dataflow"><a href="#/manual/x-dataflow"><span class="lv lv-e" title="Level e"></span>The dataflow analysis framework</a></li><li data-id="x-diag"><a href="#/manual/x-diag"><span class="lv lv-p" title="Level p"></span>Diagnostics and testing them</a></li><li data-id="x-remarks"><a href="#/manual/x-remarks"><span class="lv lv-e" title="Level e"></span>Optimization remarks</a></li><li data-id="x-actions"><a href="#/manual/x-actions"><span class="lv lv-s" title="Level s"></span>Actions, debug counters and the debugger hook</a></li></ol></li><li class="np"><a class="pt" href="#/manual/d-landscape">IV · Dialects and code generation</a><ol><li data-id="d-landscape"><a href="#/manual/d-landscape"><span class="lv lv-p" title="Level p"></span>The dialect landscape and progressive lowering</a></li><li data-id="d-core"><a href="#/manual/d-core"><span class="lv lv-f" title="Level f"></span>func, arith, math, index, complex, cf and ub</a></li><li data-id="d-scf"><a href="#/manual/d-scf"><span class="lv lv-f" title="Level f"></span>scf: structured control flow</a></li><li data-id="d-affine"><a href="#/manual/d-affine"><span class="lv lv-p" title="Level p"></span>affine: polyhedral-friendly loops</a></li><li data-id="d-memref"><a href="#/manual/d-memref"><span class="lv lv-f" title="Level f"></span>memref: buffers, layouts and views</a></li><li data-id="d-tensor"><a href="#/manual/d-tensor"><span class="lv lv-p" title="Level p"></span>tensor: value-semantic n-d arrays</a></li><li data-id="d-vector"><a href="#/manual/d-vector"><span class="lv lv-e" title="Level e"></span>vector: virtual vectors, masks and scalable SIMD</a></li><li data-id="d-linalg"><a href="#/manual/d-linalg"><span class="lv lv-e" title="Level e"></span>linalg: structured operations</a></li><li data-id="d-tiling"><a href="#/manual/d-tiling"><span class="lv lv-e" title="Level e"></span>Tiling, fusion and vectorization in practice</a></li><li data-id="d-bufferization"><a href="#/manual/d-bufferization"><span class="lv lv-e" title="Level e"></span>Bufferization: from tensors to memrefs</a></li><li data-id="d-transform"><a href="#/manual/d-transform"><span class="lv lv-e" title="Level e"></span>The transform dialect</a></li><li data-id="d-sparse"><a href="#/manual/d-sparse"><span class="lv lv-s" title="Level s"></span>sparse_tensor: the sparse compiler</a></li><li data-id="d-tosa"><a href="#/manual/d-tosa"><span class="lv lv-p" title="Level p"></span>tosa, ml_program, shape and quant: the ML front door</a></li><li data-id="d-gpu"><a href="#/manual/d-gpu"><span class="lv lv-e" title="Level e"></span>GPU compilation: gpu, nvvm, rocdl, xevm, nvgpu, amdgpu, xegpu</a></li><li data-id="d-spirv"><a href="#/manual/d-spirv"><span class="lv lv-e" title="Level e"></span>spirv: Vulkan, OpenCL and SPIR-V binaries</a></li><li data-id="d-llvm"><a href="#/manual/d-llvm"><span class="lv lv-e" title="Level e"></span>llvm: the LLVM dialect, lowering and translation</a></li><li data-id="d-emitc"><a href="#/manual/d-emitc"><span class="lv lv-e" title="Level e"></span>emitc: generating C and C++</a></li><li data-id="d-parallel"><a href="#/manual/d-parallel"><span class="lv lv-e" title="Level e"></span>Parallel and distributed: omp, acc, async, mpi, shard</a></li><li data-id="d-hw"><a href="#/manual/d-hw"><span class="lv lv-s" title="Level s"></span>CPU hardware dialects: arm_neon, arm_sve, arm_sme, x86, vcix</a></li><li data-id="d-misc"><a href="#/manual/d-misc"><span class="lv lv-s" title="Level s"></span>Infrastructure dialects: dlti, ptr, smt, wasmssa, irdl, pdl</a></li><li data-id="d-atlas"><a href="#/manual/d-atlas"><span class="lv lv-p" title="Level p"></span>The dialect atlas</a></li></ol></li><li class="np"><a class="pt" href="#/manual/t-optest">V · Tools, bindings and mastery</a><ol><li data-id="t-optest"><a href="#/manual/t-optest"><span class="lv lv-f" title="Level f"></span>mlir-opt and lit/FileCheck testing</a></li><li data-id="t-tools"><a href="#/manual/t-tools"><span class="lv lv-p" title="Level p"></span>The rest of the toolbox</a></li><li data-id="t-exec"><a href="#/manual/t-exec"><span class="lv lv-p" title="Level p"></span>Running code: ExecutionEngine and runtime libraries</a></li><li data-id="t-python"><a href="#/manual/t-python"><span class="lv lv-p" title="Level p"></span>Python bindings</a></li><li data-id="t-capi"><a href="#/manual/t-capi"><span class="lv lv-e" title="Level e"></span>The C API</a></li><li data-id="t-outoftree"><a href="#/manual/t-outoftree"><span class="lv lv-p" title="Level p"></span>Out-of-tree projects, plugins and CMake</a></li><li data-id="t-toy"><a href="#/manual/t-toy"><span class="lv lv-p" title="Level p"></span>The Toy tutorial, chapter by chapter</a></li><li data-id="t-contrib"><a href="#/manual/t-contrib"><span class="lv lv-s" title="Level s"></span>Working upstream and reading the rationale</a></li><li data-id="t-capstone"><a href="#/manual/t-capstone"><span class="lv lv-s" title="Level s"></span>Capstone exercises</a></li></ol></li></ol>
   </details>
 </aside>
 
@@ -3561,6 +3582,19 @@ td code{white-space:nowrap}
 .grid2{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:14px}
 .box{padding:12px 14px;border:1.5px solid var(--line);border-radius:8px}
 .box h4{margin:0 0 6px}
+.tg-step{margin:0 0 10px;font-size:14px;color:var(--mute)}
+.tg-contents{margin:20px 0}
+.tg-contents h3{margin:0 0 10px;font-size:17px}
+.tg-contents ol{margin:6px 0 0;padding-left:1.8em}
+.tg-contents [aria-current]{font-weight:600}
+.tg-contents li::marker{color:var(--mute);font-variant-numeric:tabular-nums}
+.tg-download{font-size:15px}
+.tg-download a[download]{font-weight:700}
+.tg-expression{margin:18px 0;text-align:center}
+.tg-expression img{display:block;margin:auto;max-width:100%;height:auto;border-radius:8px}
+.tg-expression figcaption{margin-top:8px}
+.cp details summary{cursor:pointer;font-weight:600;color:var(--em)}
+.cp details p{margin-bottom:0}
 footer{border-top:3px solid var(--ink);padding:24px max(4vw,16px) 40px;color:var(--mute);font-size:14px}
 @media(max-width:600px){table{font-size:13px}th,td{padding:6px 4px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px;border-bottom:1px solid var(--line)}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:7.5em}.stack td::before{content:attr(data-l);float:inline-start;width:7em;margin-inline-start:-7.5em;font-weight:700;color:var(--mute)}.stack td:empty{display:none}td code{white-space:normal}}
 </style>
@@ -3573,7 +3607,7 @@ footer{border-top:3px solid var(--ink);padding:24px max(4vw,16px) 40px;color:var
 <p>Everything else in this manual is machinery around that idea:</p>
 <ul>
 <li><strong>The IR core</strong>: operations, regions, blocks, values, types, attributes, properties, locations, symbols (Part I).</li>
-<li><strong>Definition tooling</strong>: TableGen-based ODS to declare ops, types, attributes, traits and interfaces, and generate C++ for them (Part II).</li>
+<li><strong>Definition tooling</strong>: <a href="#/manual/tablegen">TableGen</a> and ODS to declare ops, types, attributes, traits and interfaces, and generate C++ for them (Part II).</li>
 <li><strong>Transformation infrastructure</strong>: folding, canonicalization, pattern rewriting, dialect conversion, the pass manager, analyses and the dataflow framework (Part III).</li>
 <li><strong>The in-tree dialect ecosystem</strong> and the code generation pipelines it supports (Part IV).</li>
 <li><strong>Tools and bindings</strong>: <code>mlir-opt</code>, <code>mlir-translate</code>, the LSP servers, Python and C APIs, testing (Part V).</li>
@@ -3607,7 +3641,7 @@ footer{border-top:3px solid var(--ink);padding:24px max(4vw,16px) 40px;color:var
 <thead><tr><th>Stage</th><th>Goal</th><th>Chapters</th><th>Prove it by</th></tr></thead>
 <tbody>
 <tr><td>1 · Foundations</td><td>Read and write any MLIR text; navigate the C++ IR API.</td><td>Part I, <a href="#/manual/build">Building MLIR</a>, <a href="#/manual/t-optest">mlir-opt and lit</a></td><td>Write a pass that walks a module and prints every op with its regions and attributes.</td></tr>
-<tr><td>2 · Practitioner</td><td>Define a dialect in ODS, write patterns, write passes.</td><td>Part II, <a href="#/manual/x-fold">Folding</a>, <a href="#/manual/x-patterns">Patterns</a>, <a href="#/manual/x-passes">Passes</a>, <a href="#/manual/t-toy">Toy</a></td><td>Finish the Toy tutorial without copying; add a new op with a folder, verifier and custom assembly.</td></tr>
+<tr><td>2 · Practitioner</td><td>Define a dialect in ODS, write patterns, write passes.</td><td><a href="#/manual/tablegen">TableGen tutorial</a>, Part II, <a href="#/manual/x-fold">Folding</a>, <a href="#/manual/x-patterns">Patterns</a>, <a href="#/manual/x-passes">Passes</a>, <a href="#/manual/t-toy">Toy</a></td><td>Finish the Toy tutorial without copying; add a new op with a folder, verifier and custom assembly.</td></tr>
 <tr><td>3 · Expert</td><td>Build lowering pipelines; master conversion, bufferization, transform dialect.</td><td><a href="#/manual/x-conversion">Dialect conversion</a>, <a href="#/manual/d-bufferization">Bufferization</a>, <a href="#/manual/d-transform">Transform</a>, <a href="#/manual/d-tiling">Tiling and fusion</a>, <a href="#/manual/d-llvm">LLVM</a>, <a href="#/manual/d-gpu">GPU</a></td><td>Lower a linalg matmul on tensors to an executable via tile, vectorize, bufferize, convert-to-llvm and run it with mlir-runner.</td></tr>
 <tr><td>4 · SME</td><td>Know the invariants and their reasons; review upstream patches.</td><td><a href="#/manual/x-dataflow">Dataflow</a>, <a href="#/manual/ir-threading">Context and threading</a>, <a href="#/manual/ir-bytecode">Bytecode</a>, <a href="#/manual/t-contrib">Contributing</a>, <a href="#/manual/t-capstone">Capstone</a></td><td>Land an upstream patch; explain any trait or interface in this manual from memory.</td></tr>
 </tbody></table></div>
@@ -4006,11 +4040,825 @@ v.replaceUsesWithIf(newValue, [&amp;](<span class="ht">OpOperand</span> &amp;u) 
 <div class="cp"><h4>Checkpoint</h4><ol><li>A pass creates <code>llvm.call</code> ops but forgot <code>getDependentDialects</code>. Why does it work single-threaded and crash or assert in a multi-threaded pipeline?</li><li>What makes recursive <code>!llvm.struct</code> types possible in an immutable, uniqued type system?</li></ol></div>
 </section>
 
+<!--TableGen tutorial · Alankar Misra · CC0 1.0 · https://github.com/alankarmisra/tablegen-tutorial/tree/44eb799016676be03899e29d39ac9a71fcbe6e5c-->
+<div class="parthead" role="heading" aria-level="2">TableGen tutorial</div>
+
+<section class="ch" id="tablegen" data-lvl="f"><div class="tg-step">TableGen tutorial · 1 of 18</div><h2>What is TableGen good for?</h2>
+<p>How does a single definition of <code>arith.addi</code> give MLIR a C++ class, a verifier and documentation? The operation’s name, operands and traits live in a TableGen record. Several generators read that same record, each producing a different part of the compiler.</p>
+<p>In this tutorial you’ll build records for arithmetic operations, inspect them with <code>llvm-tblgen</code> and see how MLIR uses records in its <a href="#/manual/ods-ops">Operation Definition Specification (ODS)</a>.</p>
+<div class="note tg-download"><a download="TableGen.zip" href="data:application/zip;base64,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AC9UyhgUAQAAkAEAAC0AAAAAAAAAAAAAAKSBfUIAAFRhYmxlR2VuL29yaWdpbmFsL2NoYXB0ZXItMDEtcHJlcmVxdWlzaXRlcy5tZFBLAQIUAxQAAAAIAAAAIQBhK4W7XgMAAA4GAAAsAAAAAAAAAAAAAACkgdxDAABUYWJsZUdlbi9vcmlnaW5hbC9jaGFwdGVyLTAyLWludHJvZHVjdGlvbi5tZFBLAQIUAxQAAAAIAAAAIQCkXvt+EwMAADwHAAArAAAAAAAAAAAAAACkgYRHAABUYWJsZUdlbi9vcmlnaW5hbC9jaGFwdGVyLTAzLXRlcm1pbm9sb2d5Lm1kUEsBAhQDFAAAAAgAAAAhAFwJCcHMAgAA2QcAACkAAAAAAAAAAAAAAKSB4EoAAFRhYmxlR2VuL29yaWdpbmFsL2NoYXB0ZXItMDQtdGVtcGxhdGVzLm1kUEsBAhQDFAAAAAgAAAAhALp8iyNDBQAAFgsAACUAAAAAAAAAAAAAAKSB800AAFRhYmxlR2VuL29yaWdpbmFsL2NoYXB0ZXItMDUtdHlwZXMubWRQSwECFAMUAAAACAAAACEAcsEUihMEAACBDAAALQAAAAAAAAAAAAAApIF5UwAAVGFibGVHZW4vb3JpZ2luYWwvY2hhcHRlci0wNi1tdWx0aS1jbGFzc2VzLm1kUEsBAhQDFAAAAAgAAAAhAKnBECU2AQAA7gEAAC0AAAAAAAAAAAAAAKSB11cAAFRhYmxlR2VuL29yaWdpbmFsL2NoYXB0ZXItMDctcHJlcHJvY2Vzc2luZy5tZFBLAQIUAxQAAAAIAAAAIQAmA7FwJQEAAMQBAABGAAAAAAAAAAAAAACkgVhZAABUYWJsZUdlbi9vcmlnaW5hbC9jaGFwdGVyLTA4LWJhbmctb3BlcmF0b3JzL2NoYXB0ZXItMDEtaW50cm9kdWN0aW9uLm1kUEsBAhQDFAAAAAgAAAAhADcBcGNSAQAAeQIAAEQAAAAAAAAAAAAAAKSB4VoAAFRhYmxlR2VuL29yaWdpbmFsL2NoYXB0ZXItMDgtYmFuZy1vcGVyYXRvcnMvY2hhcHRlci0wMi1zZXR0aW5nLXVwLm1kUEsBAhQDFAAAAAgAAAAhALggznBoAwAAhwcAAEkAAAAAAAAAAAAAAKSBlVwAAFRhYmxlR2VuL29yaWdpbmFsL2NoYXB0ZXItMDgtYmFuZy1vcGVyYXRvcnMvY2hhcHRlci0wMy11bmFyeS1vcGVyYXRvcnMubWRQSwECFAMUAAAACAAAACEAgRcwqcQBAAD8BAAASgAAAAAAAAAAAAAApIFkYAAAVGFibGVHZW4vb3JpZ2luYWwvY2hhcHRlci0wOC1iYW5nLW9wZXJhdG9ycy9jaGFwdGVyLTA0LWJpbmFyeS1vcGVyYXRvcnMubWRQSwECFAMUAAAACAAAACEAjvS1RZgBAABGBAAASgAAAAAAAAAAAAAApIGQYgAAVGFibGVHZW4vb3JpZ2luYWwvY2hhcHRlci0wOC1iYW5nLW9wZXJhdG9ycy9jaGFwdGVyLTA1LXN0cmluZy1vcGVyYXRvcnMubWRQSwECFAMUAAAACAAAACEAtaFg8j0EAADUCwAASAAAAAAAAAAAAAAApIGQZAAAVGFibGVHZW4vb3JpZ2luYWwvY2hhcHRlci0wOC1iYW5nLW9wZXJhdG9ycy9jaGFwdGVyLTA2LWxpc3Qtb3BlcmF0b3JzLm1kUEsBAhQDFAAAAAgAAAAhAEO7HjLTAQAA3gMAAD8AAAAAAAAAAAAAAKSBM2kAAFRhYmxlR2VuL29yaWdpbmFsL2NoYXB0ZXItMDgtYmFuZy1vcGVyYXRvcnMvY2hhcHRlci0wNy1zdWJzdC5tZFBLAQIUAxQAAAAIAAAAIQCzfyymBggAAEcUAABHAAAAAAAAAAAAAACkgWNrAABUYWJsZUdlbi9vcmlnaW5hbC9jaGFwdGVyLTA4LWJhbmctb3BlcmF0b3JzL2NoYXB0ZXItMDgtZGFnLW9wZXJhdG9ycy5tZFBLAQIUAxQAAAAIAAAAIQCllQGm1AIAAFgGAABMAAAAAAAAAAAAAACkgc5zAABUYWJsZUdlbi9vcmlnaW5hbC9jaGFwdGVyLTA4LWJhbmctb3BlcmF0b3JzL2NoYXB0ZXItMDktdGhlLXBhc3RlLW9wZXJhdG9yLm1kUEsBAhQDFAAAAAgAAAAhAGnZhXIqAQAAzQEAACoAAAAAAAAAAAAAAKSBDHcAAFRhYmxlR2VuL29yaWdpbmFsL2NoYXB0ZXItMDktY29uY2x1c2lvbi5tZFBLBQYAAAAAJwAnAOgMAAB+eAAAAAA=">Download all 16 examples (.zip)</a><br>Adapted from <a href="https://github.com/alankarmisra/tablegen-tutorial/blob/main/README.md" target="_blank" rel="noopener noreferrer">Alankar Misra’s TableGen tutorial</a> (<a href="https://github.com/alankarmisra/tablegen-tutorial/blob/44eb799016676be03899e29d39ac9a71fcbe6e5c/LICENSE" target="_blank" rel="noopener noreferrer">CC0 1.0</a>). The archive includes the original Markdown, diagram and license.</div>
+<nav class="grid2 tg-contents" aria-label="TableGen tutorial chapters">
+<div class="box"><h3>Language basics</h3><ol start="1">
+<li aria-current="step">What is TableGen good for?</li>
+<li><a href="#/manual/tablegen-prerequisites">Prerequisites and llvm-tblgen</a></li>
+<li><a href="#/manual/tablegen-introduction">Introduction to TableGen</a></li>
+<li><a href="#/manual/tablegen-records">Terminology, classes and defs</a></li>
+<li><a href="#/manual/tablegen-templates">Templates and inheritance</a></li>
+<li><a href="#/manual/tablegen-types">Types and unset values</a></li>
+<li><a href="#/manual/tablegen-multiclasses">Multiclasses and defm</a></li>
+<li><a href="#/manual/tablegen-preprocessing">Preprocessing and includes</a></li>
+<li><a href="#/manual/tablegen-bang-operators">Introduction to bang operators</a></li>
+</ol></div>
+<div class="box"><h3>Operator examples and ODS</h3><ol start="10">
+<li><a href="#/manual/tablegen-setup">Setting up the operator examples</a></li>
+<li><a href="#/manual/tablegen-unary">Unary operators and shifts</a></li>
+<li><a href="#/manual/tablegen-binary">Binary operators and comparisons</a></li>
+<li><a href="#/manual/tablegen-strings">String operators</a></li>
+<li><a href="#/manual/tablegen-lists">List operators</a></li>
+<li><a href="#/manual/tablegen-subst">Record substitution with !subst</a></li>
+<li><a href="#/manual/tablegen-dags">DAG operators</a></li>
+<li><a href="#/manual/tablegen-paste">The paste operator (#)</a></li>
+<li><a href="#/manual/tablegen-conclusion">From TableGen to MLIR operations</a></li>
+</ol></div>
+</nav>
+<p>For a complete language reference, see <a href="https://llvm.org/docs/TableGen/index.html" target="_blank" rel="noopener noreferrer">LLVM’s TableGen documentation</a>.</p>
+<div class="src"><h4>Read the source</h4><ul>
+<li><a class="sl" href="#/source/mlir/include/mlir/Dialect/Arith/IR/ArithOps.td?line=271" title="mlir/include/mlir/Dialect/Arith/IR/ArithOps.td — def Arith_AddIOp : Arith_IntBinaryOpWithOverflowFlags&lt;&quot;addi&quot;,">ArithOps.td:271</a> · The record for <code>arith.addi</code> supplies its mnemonic, traits and documentation.</li>
+</ul></div>
+<div class="cp"><h4>Checkpoint</h4><p>Which part of this process would you change to generate a new kind of report from the same records?</p><details><summary>Check your answer</summary><p>Write a backend that reads the records and emits the report. Existing backends can continue to use the same definitions.</p></details></div>
+</section>
+
+<section class="ch" id="tablegen-prerequisites" data-lvl="f"><div class="tg-step"><a href="#/manual/tablegen">TableGen tutorial</a> · 2 of 18</div><h2>Prerequisites and llvm-tblgen</h2>
+<p>Use a local LLVM build or a prebuilt distribution that includes <code>llvm-tblgen</code>. The examples were tested with LLVM 19.1.7 and 23.1.8. For installation options, see <a href="https://llvm.org/docs/GettingStarted.html" target="_blank" rel="noopener noreferrer">LLVM’s getting started guide</a> or the manual’s <a href="#/manual/build">MLIR build instructions</a>.</p>
+<p>Check which executable your shell finds. Some installations keep it in LLVM’s own <code>bin</code> directory, outside your usual <code>PATH</code>.</p>
+<figure class="code"><figcaption><span class="lang">Shell</span><span class="cap">Check your installation</span><button class="copy" type="button">Copy</button></figcaption><pre><code>command -v llvm-tblgen
+llvm-tblgen --version</code></pre></figure>
+<p>For a Homebrew installation on macOS, add the LLVM tools to the current shell. The prefix is usually <code>/opt/homebrew/opt/llvm</code> on Apple silicon.</p>
+<figure class="code"><figcaption><span class="lang">Shell</span><span class="cap">Homebrew on macOS</span><button class="copy" type="button">Copy</button></figcaption><pre><code>export PATH="$(brew --prefix llvm)/bin:$PATH"
+llvm-tblgen --version</code></pre></figure>
+<div class="note">Save each input in its own <code>.td</code> file or use the <a href="#/manual/tablegen">example download</a>. Run each file separately, since some examples reuse record names. Only <a href="#/manual/tablegen-preprocessing">the preprocessing example</a> needs the MLIR include files.</div>
+<div class="src"><h4>Read the source</h4><ul>
+<li><a class="sl" href="#/source/mlir/test/mlir-tblgen/op-decl-and-defs.td?line=1" title="mlir/test/mlir-tblgen/op-decl-and-defs.td — // RUN: mlir-tblgen -gen-op-decls -I %S/../../include %s | FileCheck %s">op-decl-and-defs.td:1</a> · MLIR’s test invokes <code>mlir-tblgen</code> with an include path and separate generators for declarations and definitions.</li>
+</ul></div>
+<div class="cp"><h4>Checkpoint</h4><p>Your build produced <code>build/bin/llvm-tblgen</code>, but the shell can’t find it by name. How can you run it from the project root?</p><details><summary>Check your answer</summary><p>Run <code>build/bin/llvm-tblgen --version</code> directly, or add the absolute path of <code>build/bin</code> to <code>PATH</code>.</p></details></div>
+</section>
+
+<section class="ch" id="tablegen-introduction" data-lvl="f"><div class="tg-step"><a href="#/manual/tablegen">TableGen tutorial</a> · 3 of 18</div><h2>Introduction to TableGen</h2>
+<h3>What is TableGen?</h3>
+<p>TableGen is a language for describing typed data. It reads definitions from <code>.td</code> files and builds a collection of records. A backend consumes the records and chooses what to emit. This first class describes a compiler with two string fields.</p>
+<figure class="code"><figcaption><span class="lang">TableGen</span><span class="cap">compiler.td</span><button class="copy" type="button">Copy</button></figcaption><pre><code><span class="hk">class</span> <span class="ht">Compiler</span> {
+  <span class="hk">string</span> version = <span class="hs">"1.0"</span>;
+  <span class="hk">string</span> target = <span class="hs">"arm64-apple-macosx"</span>;
+}</code></pre></figure>
+<p>Run <code>llvm-tblgen compiler.td</code>. The class appears under <code>Classes</code> and the <code>Defs</code> section is empty. The class describes a shape. You’ll create concrete records in the next chapter.</p>
+<h3>How does MLIR use it?</h3>
+<p>MLIR supplies classes for dialects, operations, types and attributes. Its <code>mlir-tblgen</code> backends can generate C++ declarations, definitions, accessors and documentation from those records. A project can also write its own backend.</p>
+<h3>Why use a dedicated language?</h3>
+<p>A JSON or YAML file could store the two strings above. When hundreds of operations share fields, TableGen’s templates, class hierarchies, multiclasses and preprocessor let authors describe the common parts once. The frontend also checks the types.</p>
+<div class="src"><h4>Read the source</h4><ul>
+<li><a class="sl" href="#/source/mlir/include/mlir/IR/DialectBase.td?line=22" title="mlir/include/mlir/IR/DialectBase.td — class Dialect {">DialectBase.td:22</a> · The <code>Dialect</code> class declares fields for a name, summary and description.</li>
+</ul></div>
+<div class="cp"><h4>Checkpoint</h4><p>If you add a third field to <code>Compiler</code>, how many concrete records will the file produce?</p><details><summary>Check your answer</summary><p>Zero. The file still contains only a class. A <code>def</code> creates a concrete record.</p></details></div>
+</section>
+
+<section class="ch" id="tablegen-records" data-lvl="f"><div class="tg-step"><a href="#/manual/tablegen">TableGen tutorial</a> · 4 of 18</div><h2>Terminology, classes and defs</h2>
+<p>A <strong>record</strong> groups named fields. A <code>class</code> is an abstract record that describes shared fields and defaults. A <code>def</code> is a concrete definition. The default printer separates these into <code>Classes</code> and <code>Defs</code>.</p>
+<p>In this file, <code>ArithmeticOperator</code> declares the type of <code>mnemonic</code>. Each definition inherits the field and assigns it a different value with <code>let</code>.</p>
+<figure class="code"><figcaption><span class="lang">TableGen</span><span class="cap">sample.td</span><button class="copy" type="button">Copy</button></figcaption><pre><code><span class="hc">// Abstract record</span>
+<span class="hk">class</span> <span class="ht">ArithmeticOperator</span> {
+  <span class="hk">string</span> mnemonic; <span class="hc">// field defined with its type</span>
+}
+
+<span class="hc">// Concrete definitions inherit the mnemonic field.</span>
+<span class="hk">def</span> <span class="ht">AddOp</span> : <span class="ht">ArithmeticOperator</span> {
+  <span class="hk">let</span> mnemonic = <span class="hs">"add"</span>; <span class="hc">// field initialized using `let`</span>
+}
+
+<span class="hk">def</span> <span class="ht">MulOp</span> : <span class="ht">ArithmeticOperator</span> {
+  <span class="hk">let</span> mnemonic = <span class="hs">"mul"</span>; <span class="hc">// field initialized using `let`</span>
+}</code></pre></figure>
+<figure class="code"><figcaption><span class="lang">Shell</span><span class="cap">Print the records</span><button class="copy" type="button">Copy</button></figcaption><pre><code>llvm-tblgen sample.td</code></pre></figure>
+<p>On Apple silicon the full command is typically <code>/opt/homebrew/opt/llvm/bin/llvm-tblgen sample.td</code>. With no generator selected, the tool prints the records it parsed.</p>
+<figure class="code"><figcaption><span class="lang">Output</span><span class="cap">llvm-tblgen sample.td</span><button class="copy" type="button">Copy</button></figcaption><pre><code>------------- <span class="ht">Classes</span> -----------------
+<span class="hk">class</span> <span class="ht">ArithmeticOperator</span> {
+  <span class="hk">string</span> mnemonic = ?;
+}
+------------- <span class="ht">Defs</span> -----------------
+<span class="hk">def</span> <span class="ht">AddOp</span> {     <span class="hc">// ArithmeticOperator</span>
+  <span class="hk">string</span> mnemonic = <span class="hs">"add"</span>;
+}
+<span class="hk">def</span> <span class="ht">MulOp</span> {     <span class="hc">// ArithmeticOperator</span>
+  <span class="hk">string</span> mnemonic = <span class="hs">"mul"</span>;
+}</code></pre></figure>
+<p>Read the question mark in the class as “unset.” Both concrete records supply a string. The printer’s comments show the class each definition inherited.</p>
+<div class="src"><h4>Read the source</h4><ul>
+<li><a class="sl" href="#/source/mlir/include/mlir/IR/BuiltinDialect.td?line=19" title="mlir/include/mlir/IR/BuiltinDialect.td — def Builtin_Dialect : Dialect {">BuiltinDialect.td:19</a> · <code>Builtin_Dialect</code> inherits from <code>Dialect</code> and sets its fields with <code>let</code>.</li>
+</ul></div>
+<div class="cp"><h4>Checkpoint</h4><p>What does <code>def SubOp : ArithmeticOperator { let mnemonic = "sub"; }</code> add to the output?</p><details><summary>Check your answer</summary><p>A third entry under <code>Defs</code> with a string field equal to <code>"sub"</code>. The class retains its unset field.</p></details></div>
+</section>
+
+<section class="ch" id="tablegen-templates" data-lvl="f"><div class="tg-step"><a href="#/manual/tablegen">TableGen tutorial</a> · 5 of 18</div><h2>Templates and inheritance</h2>
+<p>A template argument lets the caller supply a value while the class decides where to store it. Here <code>Operator</code> copies two arguments into fields. One holds a string and the other holds a reference to a record of type <code>Trait</code>.</p>
+<figure class="code"><figcaption><span class="lang">TableGen</span><span class="cap">templates.td</span><button class="copy" type="button">Copy</button></figcaption><pre><code><span class="hc">// Base class for traits</span>
+<span class="hk">class</span> <span class="ht">Trait</span> {}
+
+<span class="hc">// Copy the template arguments into fields. A question mark leaves a value unset.</span>
+<span class="hk">class</span> <span class="ht">Operator</span>&lt;<span class="hk">string</span> mnemonicString = ?, <span class="ht">Trait</span> traitItem = ?&gt; {
+  <span class="hk">string</span> mnemonic = mnemonicString;
+  <span class="ht">Trait</span> trait = traitItem;
+}
+
+<span class="hc">// A concrete record</span>
+<span class="hk">def</span> <span class="ht">ArithmeticOperatorTrait</span> : <span class="ht">Trait</span> {}
+
+<span class="hc">// A derived class</span>
+<span class="hk">class</span> <span class="ht">ArithmeticOperator</span>&lt;<span class="hk">string</span> mnemonic,
+                         <span class="ht">Trait</span> trait = <span class="ht">ArithmeticOperatorTrait</span>&gt;
+  : <span class="ht">Operator</span>&lt;mnemonic, trait&gt;;
+
+<span class="hc">// Concrete records</span>
+<span class="hk">def</span> <span class="ht">AddOp</span> : <span class="ht">ArithmeticOperator</span>&lt;<span class="hs">"add"</span>&gt;;
+<span class="hk">def</span> <span class="ht">MulOp</span> : <span class="ht">ArithmeticOperator</span>&lt;<span class="hs">"mul"</span>&gt;;</code></pre></figure>
+<p>Follow <code>AddOp</code> through the two classes. It passes <code>"add"</code> to <code>ArithmeticOperator</code>, which supplies the default <code>ArithmeticOperatorTrait</code> and forwards both values to <code>Operator</code>. A default of <code>?</code> leaves a value unset.</p>
+<figure class="code"><figcaption><span class="lang">Output</span><span class="cap">llvm-tblgen templates.td</span><button class="copy" type="button">Copy</button></figcaption><pre><code>------------- <span class="ht">Classes</span> -----------------
+<span class="hk">class</span> <span class="ht">ArithmeticOperator</span>&lt;<span class="hk">string</span> <span class="ht">ArithmeticOperator</span>:mnemonic = ?,
+ <span class="ht">Trait</span> <span class="ht">ArithmeticOperator</span>:trait = <span class="ht">ArithmeticOperatorTrait</span>&gt; {    <span class="hc">// Operator</span>
+  <span class="hk">string</span> mnemonic = <span class="ht">ArithmeticOperator</span>:mnemonic;
+  <span class="ht">Trait</span> trait = <span class="ht">ArithmeticOperator</span>:trait;
+}
+<span class="hk">class</span> <span class="ht">Operator</span>&lt;<span class="hk">string</span> <span class="ht">Operator</span>:mnemonicString = ?,
+ <span class="ht">Trait</span> <span class="ht">Operator</span>:traitItem = ?&gt; {
+  <span class="hk">string</span> mnemonic = <span class="ht">Operator</span>:mnemonicString;
+  <span class="ht">Trait</span> trait = <span class="ht">Operator</span>:traitItem;
+}
+<span class="hk">class</span> <span class="ht">Trait</span> {
+}
+------------- <span class="ht">Defs</span> -----------------
+<span class="hk">def</span> <span class="ht">AddOp</span> {     <span class="hc">// Operator ArithmeticOperator</span>
+  <span class="hk">string</span> mnemonic = <span class="hs">"add"</span>;
+  <span class="ht">Trait</span> trait = <span class="ht">ArithmeticOperatorTrait</span>;
+}
+<span class="hk">def</span> <span class="ht">ArithmeticOperatorTrait</span> {   <span class="hc">// Trait</span>
+}
+<span class="hk">def</span> <span class="ht">MulOp</span> {     <span class="hc">// Operator ArithmeticOperator</span>
+  <span class="hk">string</span> mnemonic = <span class="hs">"mul"</span>;
+  <span class="ht">Trait</span> trait = <span class="ht">ArithmeticOperatorTrait</span>;
+}</code></pre></figure>
+<p>The printer sorts classes and definitions by name within each group. It qualifies template parameters with their class name, such as <code>Operator:traitItem</code>. In the final defs the inherited fields have been flattened and the template arguments resolved.</p>
+<div class="src"><h4>Read the source</h4><ul>
+<li><a class="sl" href="#/source/mlir/include/mlir/IR/OpBase.td?line=345" title="mlir/include/mlir/IR/OpBase.td — class Op&lt;Dialect dialect, string mnemonic, list&lt;Trait&gt; props = []&gt; {">OpBase.td:345</a> · <code>Op</code> takes a dialect, a mnemonic and a list of traits that defaults to an empty list.</li>
+</ul></div>
+<div class="cp"><h4>Checkpoint</h4><p>What changes if you pass a different <code>Trait</code> record as the second argument of <code>MulOp</code>?</p><details><summary>Check your answer</summary><p>Only the <code>trait</code> field of <code>MulOp</code> changes. Its explicit argument overrides the default for that definition.</p></details></div>
+</section>
+
+<section class="ch" id="tablegen-types" data-lvl="f"><div class="tg-step"><a href="#/manual/tablegen">TableGen tutorial</a> · 6 of 18</div><h2>Types and unset values</h2>
+<p>A standalone <code>def</code> can declare its own fields. This one collects the built-in types alongside a record reference. Run it once, then change an expected value to see an assertion fail. The expression <code>!eq(a, b)</code> tests equality and <code>assert</code> checks that the result is true.</p>
+<figure class="code"><figcaption><span class="lang">TableGen</span><span class="cap">types.td</span><button class="copy" type="button">Copy</button></figcaption><pre><code><span class="hc">// Used in TypeExample</span>
+<span class="hk">class</span> <span class="ht">BinaryOp</span> {}
+<span class="hk">def</span> op : <span class="ht">BinaryOp</span> {}
+
+<span class="hc">// A one-off definition can declare its own fields.</span>
+<span class="hk">def</span> <span class="ht">TypeExample</span> {
+  <span class="hc">// Bit type.</span>
+  <span class="hk">bit</span> bitV = <span class="hn">1</span>;
+
+  <span class="hc">// Use bit for Boolean values.</span>
+  <span class="hk">bit</span> falseV = <span class="hk">false</span>; <span class="hc">// Converted to 0.</span>
+
+  <span class="hc">// An assertion checks that the expression evaluates to true.</span>
+  <span class="hk">assert</span> <span class="ho">!eq</span>(falseV, <span class="hn">0</span>), <span class="hs">"Expected falseV to be 0"</span>;
+
+  <span class="hk">bit</span> trueV = <span class="hk">true</span>; <span class="hc">// Converted to 1.</span>
+  <span class="hk">assert</span> <span class="ho">!eq</span>(trueV, <span class="hn">1</span>), <span class="hs">"Expected trueV to be 1"</span>;
+
+  <span class="hk">bit</span> alsoTrueV = <span class="hn">1</span>; <span class="hc">// Cast into a bit.</span>
+  <span class="hk">assert</span> <span class="ho">!eq</span>(alsoTrueV, <span class="hk">true</span>), <span class="hs">"Expected alsoTrueV to be true"</span>;
+  <span class="hk">assert</span> <span class="ho">!eq</span>(alsoTrueV, <span class="hn">1</span>), <span class="hs">"Expected alsoTrueV to be 1"</span>;
+
+  <span class="hc">// Integer type.</span>
+  <span class="hk">int</span> intV = <span class="hn">-1</span>;
+
+  <span class="hc">// String type.</span>
+  <span class="hk">string</span> stringV = <span class="hs">"stringVal"</span>;
+
+  <span class="hc">// A fixed-width sequence of bits.</span>
+  <span class="hk">bits</span>&lt;<span class="hn">4</span>&gt; bitsV1 = {<span class="hn">0</span>, <span class="hn">1</span>, <span class="hn">0</span>, <span class="hn">1</span>}; <span class="hc">// Set individual bits.</span>
+  <span class="hk">bits</span>&lt;<span class="hn">4</span>&gt; bitsV2 = <span class="hn">5</span>; <span class="hc">// Or set them all at once.</span>
+  <span class="hk">assert</span> <span class="ho">!eq</span>(bitsV1, bitsV2), <span class="hs">"Expected bitsV1 and bitsV2 to be equal"</span>;
+
+  <span class="hc">// Each list has an element type.</span>
+  <span class="hk">list</span>&lt;<span class="hk">int</span>&gt; listV = [<span class="hn">10</span>, <span class="hn">20</span>, <span class="hn">30</span>, <span class="hn">40</span>];
+  <span class="hk">list</span>&lt;<span class="hk">string</span>&gt; stringList = [<span class="hs">"a"</span>, <span class="hs">"b"</span>, <span class="hs">"c"</span>, <span class="hs">"d"</span>];
+
+  <span class="hc">// We’ll cover `dag` later.</span>
+  <span class="hk">dag</span> dagV = <span class="ho">!dag</span>(op, [<span class="hn">10</span>, <span class="hn">20</span>], [<span class="hs">"op1"</span>, <span class="hs">"op2"</span>]);
+
+  <span class="hc">// Uninitialized values can be specified using a question mark (?).</span>
+  <span class="hc">// The following two definitions are equivalent.</span>
+  <span class="hk">string</span> uName1;
+  <span class="hk">string</span> uName2 = ?;
+
+  <span class="hc">// Try uncommenting the next line. Two unset fields cannot resolve this test.</span>
+  <span class="hc">// assert !eq(uName1, uName2), "Expected both names to be unset";</span>
+}</code></pre></figure>
+<p>A <code>bit</code> holds zero or one, so <code>true</code> and <code>false</code> work as Boolean values. A <code>bits&lt;4&gt;</code> field has four positions. The sequence <code>{0, 1, 0, 1}</code> and the integer <code>5</code> initialize the same pattern. A <code>list&lt;T&gt;</code> holds elements of type <code>T</code>. The <a href="#/manual/tablegen-dags">DAG chapter</a> explains the operator and named arguments in <code>dagV</code>.</p>
+<p>Both <code>uName1</code> and <code>uName2</code> print as <code>?</code>. Uncomment the last assertion to see why an equality check on two unset strings cannot supply a resolved condition.</p>
+<div class="note">TableGen accepts decimal, hexadecimal and binary integers. It has no native floating-point type. A backend that needs a floating-point literal can read it from a string and parse it.</div>
+<div class="src"><h4>Read the source</h4><ul>
+<li><a class="sl" href="#/source/mlir/include/mlir/IR/OpBase.td?line=371" title="mlir/include/mlir/IR/OpBase.td — dag arguments = (ins);">OpBase.td:371</a> · The arguments and results fields are DAGs with different operators, <code>ins</code> and <code>outs</code>.</li>
+</ul></div>
+<div class="cp"><h4>Checkpoint</h4><p>How would you write the integer 5 as a four-bit binary literal, and how would you leave the value unset?</p><details><summary>Check your answer</summary><p>Use <code>bits&lt;4&gt; v = 0b0101;</code> for the value. Use <code>bits&lt;4&gt; v = ?;</code> or omit the initializer to leave it unset.</p></details></div>
+</section>
+
+<section class="ch" id="tablegen-multiclasses" data-lvl="p"><div class="tg-step"><a href="#/manual/tablegen">TableGen tutorial</a> · 7 of 18</div><h2>Multiclasses and defm</h2>
+<p>When a single instruction needs several target variants, group their definitions in a <code>multiclass</code>. A <code>defm</code> invocation expands the group. Watch how the name of each invocation becomes the prefix of the generated records.</p>
+<figure class="code"><figcaption><span class="lang">TableGen</span><span class="cap">multiclasses.td</span><button class="copy" type="button">Copy</button></figcaption><pre><code><span class="hk">class</span> <span class="ht">Instruction</span> {}
+
+<span class="hc">// Each invocation emits two records.</span>
+<span class="hk">multiclass</span> <span class="ht">InstructionM</span> {
+  <span class="hk">def</span> _amd : <span class="ht">Instruction</span> {}
+  <span class="hk">def</span> _intel : <span class="ht">Instruction</span> {}
+}
+
+<span class="hc">// The defm name supplies the prefix.</span>
+<span class="hk">defm</span> <span class="ht">ADD</span> : <span class="ht">InstructionM</span>;
+<span class="hk">defm</span> <span class="ht">MUL</span> : <span class="ht">InstructionM</span>;</code></pre></figure>
+<p>The first expansion pairs <code>ADD</code> with <code>_amd</code> and <code>_intel</code>. The second does the same for <code>MUL</code>. These are illustrative target names.</p>
+<figure class="code"><figcaption><span class="lang">Output</span><span class="cap">llvm-tblgen multiclasses.td</span><button class="copy" type="button">Copy</button></figcaption><pre><code>------------- <span class="ht">Classes</span> -----------------
+<span class="hk">class</span> <span class="ht">Instruction</span> {
+}
+------------- <span class="ht">Defs</span> -----------------
+<span class="hk">def</span> <span class="ht">ADD_amd</span> {   <span class="hc">// Instruction</span>
+}
+<span class="hk">def</span> <span class="ht">ADD_intel</span> { <span class="hc">// Instruction</span>
+}
+<span class="hk">def</span> <span class="ht">MUL_amd</span> {   <span class="hc">// Instruction</span>
+}
+<span class="hk">def</span> <span class="ht">MUL_intel</span> { <span class="hc">// Instruction</span>
+}</code></pre></figure>
+<h3>Give each variant its own opcode</h3>
+<p>The second version takes two four-bit opcodes and a shared assembly mnemonic. Follow the arguments of the <code>SUB</code> invocation into each generated record. Both variants spell the instruction <code>"sub"</code>, but the low bit of the opcode differs.</p>
+<figure class="code"><figcaption><span class="lang">TableGen</span><span class="cap">opcodes.td</span><button class="copy" type="button">Copy</button></figcaption><pre><code><span class="hk">class</span> <span class="ht">InstructionWithOpcode</span> {
+  <span class="hk">bits</span>&lt;<span class="hn">4</span>&gt; opcode;
+  <span class="hk">string</span> asm;
+}
+
+<span class="hc">// Share the assembly mnemonic and specialize the opcode.</span>
+<span class="hk">multiclass</span> <span class="ht">InstructionWithOpcodeM</span>&lt;<span class="hk">bits</span>&lt;<span class="hn">4</span>&gt; <span class="ht">OpcodeA</span>,
+                                 <span class="hk">bits</span>&lt;<span class="hn">4</span>&gt; <span class="ht">OpcodeB</span>, <span class="hk">string</span> <span class="ht">Asm</span>&gt; {
+  <span class="hk">def</span> _amd : <span class="ht">InstructionWithOpcode</span> {
+    <span class="hk">bits</span>&lt;<span class="hn">4</span>&gt; opcode = <span class="ht">OpcodeA</span>;
+    <span class="hk">string</span> asm = <span class="ht">Asm</span>;
+  }
+  <span class="hk">def</span> _intel : <span class="ht">InstructionWithOpcode</span> {
+    <span class="hk">bits</span>&lt;<span class="hn">4</span>&gt; opcode = <span class="ht">OpcodeB</span>;
+    <span class="hk">string</span> asm = <span class="ht">Asm</span>;
+  }
+}
+
+<span class="hk">defm</span> <span class="ht">ADD</span> : <span class="ht">InstructionWithOpcodeM</span>&lt;<span class="hn">0b0000</span>, <span class="hn">0b0001</span>, <span class="hs">"add"</span>&gt;;
+
+<span class="hk">defm</span> <span class="ht">SUB</span> : <span class="ht">InstructionWithOpcodeM</span>&lt;<span class="hn">0b0010</span>, <span class="hn">0b0011</span>, <span class="hs">"sub"</span>&gt;;</code></pre></figure>
+<figure class="code"><figcaption><span class="lang">Output</span><span class="cap">llvm-tblgen opcodes.td</span><button class="copy" type="button">Copy</button></figcaption><pre><code>------------- <span class="ht">Classes</span> -----------------
+<span class="hk">class</span> <span class="ht">InstructionWithOpcode</span> {
+  <span class="hk">bits</span>&lt;<span class="hn">4</span>&gt; opcode = { ?, ?, ?, ? };
+  <span class="hk">string</span> asm = ?;
+}
+------------- <span class="ht">Defs</span> -----------------
+<span class="hk">def</span> <span class="ht">ADD_amd</span> {   <span class="hc">// InstructionWithOpcode</span>
+  <span class="hk">bits</span>&lt;<span class="hn">4</span>&gt; opcode = { <span class="hn">0</span>, <span class="hn">0</span>, <span class="hn">0</span>, <span class="hn">0</span> };
+  <span class="hk">string</span> asm = <span class="hs">"add"</span>;
+}
+<span class="hk">def</span> <span class="ht">ADD_intel</span> { <span class="hc">// InstructionWithOpcode</span>
+  <span class="hk">bits</span>&lt;<span class="hn">4</span>&gt; opcode = { <span class="hn">0</span>, <span class="hn">0</span>, <span class="hn">0</span>, <span class="hn">1</span> };
+  <span class="hk">string</span> asm = <span class="hs">"add"</span>;
+}
+<span class="hk">def</span> <span class="ht">SUB_amd</span> {   <span class="hc">// InstructionWithOpcode</span>
+  <span class="hk">bits</span>&lt;<span class="hn">4</span>&gt; opcode = { <span class="hn">0</span>, <span class="hn">0</span>, <span class="hn">1</span>, <span class="hn">0</span> };
+  <span class="hk">string</span> asm = <span class="hs">"sub"</span>;
+}
+<span class="hk">def</span> <span class="ht">SUB_intel</span> { <span class="hc">// InstructionWithOpcode</span>
+  <span class="hk">bits</span>&lt;<span class="hn">4</span>&gt; opcode = { <span class="hn">0</span>, <span class="hn">0</span>, <span class="hn">1</span>, <span class="hn">1</span> };
+  <span class="hk">string</span> asm = <span class="hs">"sub"</span>;
+}</code></pre></figure>
+<div class="src"><h4>Read the source</h4><ul>
+<li><a class="sl" href="#/source/mlir/include/mlir/Dialect/LLVMIR/XeVMOps.td?line=884" title="mlir/include/mlir/Dialect/LLVMIR/XeVMOps.td — multiclass XeVM_SpecialRegisterXYZ&lt;string mnemonic, list&lt;Trait&gt; traits = []&gt; {">XeVMOps.td:884</a> · Each <code>defm</code> creates three register operations, one for each of X, Y and Z.</li>
+</ul></div>
+<div class="cp"><h4>Checkpoint</h4><p>What would <code>defm DIV : InstructionWithOpcodeM&lt;4, 5, "div"&gt;;</code> add?</p><details><summary>Check your answer</summary><p><code>DIV_amd</code> gets opcode <code>0100</code> and <code>DIV_intel</code> gets <code>0101</code>. Both get the assembly string <code>"div"</code>.</p></details></div>
+</section>
+
+<section class="ch" id="tablegen-preprocessing" data-lvl="f"><div class="tg-step"><a href="#/manual/tablegen">TableGen tutorial</a> · 8 of 18</div><h2>Preprocessing and includes</h2>
+<p>Use <code>#ifndef</code>, <code>#define</code> and <code>#endif</code> to guard a file against repeated inclusion. The preprocessor also supports <code>#ifdef</code> and <code>#else</code>. The TableGen directive that brings in another file is spelled <code>include</code>, without a leading <code>#</code>.</p>
+<figure class="code"><figcaption><span class="lang">TableGen</span><span class="cap">preprocessor.td</span><button class="copy" type="button">Copy</button></figcaption><pre><code><span class="hp">#ifndef</span> <span class="ht">PREPROCESSOR_TD</span>
+<span class="hp">#define</span> <span class="ht">PREPROCESSOR_TD</span>
+
+<span class="hc">// The include path must contain the mlir directory.</span>
+<span class="hk">include</span> <span class="hs">"mlir/IR/BuiltinAttributes.td"</span>
+
+<span class="hk">class</span> <span class="ht">C</span> {}
+
+<span class="hp">#endif</span> <span class="hc">// PREPROCESSOR_TD</span></code></pre></figure>
+<p>Point <code>-I</code> at a directory containing <code>mlir/IR/BuiltinAttributes.td</code>. With matching LLVM and MLIR development files installed under the same prefix, <code>llvm-config</code> can locate that directory.</p>
+<figure class="code"><figcaption><span class="lang">Shell</span><span class="cap">Installed headers</span><button class="copy" type="button">Copy</button></figcaption><pre><code>llvm-tblgen -I "$(llvm-config --includedir)" preprocessor.td</code></pre></figure>
+<p>For a source build, use the MLIR source include tree. Run this from the example directory with <code>LLVM_PROJECT</code> set to the path of your <code>llvm-project</code> checkout.</p>
+<figure class="code"><figcaption><span class="lang">Shell</span><span class="cap">MLIR source tree</span><button class="copy" type="button">Copy</button></figcaption><pre><code>llvm-tblgen -I "$LLVM_PROJECT/mlir/include" preprocessor.td</code></pre></figure>
+<p>The output includes the imported records as well as <code>class C</code>. If the tool reports that it cannot find the file, check the include root and whether the MLIR development package is installed.</p>
+<div class="src"><h4>Read the source</h4><ul>
+<li><a class="sl" href="#/source/mlir/include/mlir/IR/BuiltinAttributes.td?line=14" title="mlir/include/mlir/IR/BuiltinAttributes.td — #ifndef BUILTIN_ATTRIBUTES">BuiltinAttributes.td:14</a> · The <code>BUILTIN_ATTRIBUTES</code> guard surrounds the file and its includes.</li>
+</ul></div>
+<div class="cp"><h4>Checkpoint</h4><p>What happens the second time another file includes <code>preprocessor.td</code> in the same run?</p><details><summary>Check your answer</summary><p>The symbol <code>PREPROCESSOR_TD</code> is already defined, so the preprocessor skips the guarded definitions.</p></details></div>
+</section>
+
+<section class="ch" id="tablegen-bang-operators" data-lvl="f"><div class="tg-step"><a href="#/manual/tablegen">TableGen tutorial</a> · 9 of 18</div><h2>Introduction to bang operators</h2>
+<p>An exclamation mark introduces a built-in function, often called a <strong>bang operator</strong>. For example, <code>!eq(!add(2, 3), 5)</code> first computes the sum and then tests it for equality. Its result is the bit <code>1</code>.</p>
+<p>Use these chapters as a reference when reading MLIR library definitions. Each example pairs an expression with a comment or an assertion so you can predict the result before running it.</p>
+<ul>
+<li>Start with <a href="#/manual/tablegen-setup">setup.td</a> for the shared definitions.</li>
+<li>Inspect values with <a href="#/manual/tablegen-unary">unary operators</a> and combine them with <a href="#/manual/tablegen-binary">arithmetic and comparisons</a>.</li>
+<li>Transform <a href="#/manual/tablegen-strings">strings</a> and <a href="#/manual/tablegen-lists">lists</a>, or <a href="#/manual/tablegen-subst">substitute records</a>.</li>
+<li>Build <a href="#/manual/tablegen-dags">DAGs</a> and generate names with <a href="#/manual/tablegen-paste">the paste operator</a>.</li>
+</ul>
+<div class="src"><h4>Read the source</h4><ul>
+<li><a class="sl" href="#/source/mlir/include/mlir/IR/EnumAttr.td?line=656" title="mlir/include/mlir/IR/EnumAttr.td — assert !not(!empty(!filter(c, enumInfo.enumerants, !eq(c, case)))),">EnumAttr.td:656</a> · Read this assertion from the inside out. It checks that the default case belongs to the enum.</li>
+</ul></div>
+<div class="cp"><h4>Checkpoint</h4><p>What does <code>assert !eq(!add(1, 2), 4), "unexpected sum";</code> do?</p><details><summary>Check your answer</summary><p>The sum is 3 and the comparison yields 0. TableGen reports a failed assertion with the message “unexpected sum”.</p></details></div>
+</section>
+
+<section class="ch" id="tablegen-setup" data-lvl="f"><div class="tg-step"><a href="#/manual/tablegen">TableGen tutorial</a> · 10 of 18</div><h2>Setting up the operator examples</h2>
+<p>Save this file once alongside the operator examples. The three <code>Op</code> records give us objects to filter and use as DAG operators. The top-level <code>defvar</code> binds <code>errorStr</code> to a shared assertion message.</p>
+<figure class="code"><figcaption><span class="lang">TableGen</span><span class="cap">setup.td</span><button class="copy" type="button">Copy</button></figcaption><pre><code><span class="hp">#ifndef</span> <span class="ht">SETUP</span>
+<span class="hp">#define</span> <span class="ht">SETUP</span>
+
+<span class="hc">// Some simple classes and defs to be used in the operator examples.</span>
+<span class="hk">class</span> <span class="ht">Op</span> {
+  <span class="hk">string</span> name;
+}
+
+<span class="hk">def</span> addOp : <span class="ht">Op</span> { <span class="hk">let</span> name = <span class="hs">"add"</span>; }
+<span class="hk">def</span> mulOp : <span class="ht">Op</span> { <span class="hk">let</span> name = <span class="hs">"mul"</span>; }
+<span class="hk">def</span> divOp : <span class="ht">Op</span> { <span class="hk">let</span> name = <span class="hs">"div"</span>; }
+
+<span class="hc">// Reuse this message in the operator assertions.</span>
+<span class="hk">defvar</span> errorStr = <span class="hs">"error"</span>;
+
+<span class="hp">#endif</span> <span class="hc">// SETUP</span></code></pre></figure>
+<p>First inspect the three defs. After saving the next chapter’s <code>unaryops.td</code>, run it from the same directory. Its <code>include "setup.td"</code> brings these definitions into scope.</p>
+<figure class="code"><figcaption><span class="lang">Shell</span><span class="cap">Run each example separately</span><button class="copy" type="button">Copy</button></figcaption><pre><code>llvm-tblgen setup.td
+llvm-tblgen unaryops.td</code></pre></figure>
+<p>The binary, string, list and DAG examples use the same file. The examples for record substitution and paste each stand alone.</p>
+<div class="src"><h4>Read the source</h4><ul>
+<li><a class="sl" href="#/source/mlir/include/mlir/IR/Constraints.td?line=97" title="mlir/include/mlir/IR/Constraints.td — defvar TruePred = And&lt;[]&gt;;">Constraints.td:97</a> · Two <code>defvar</code> statements give names to predicates that always succeed or always fail.</li>
+</ul></div>
+<div class="cp"><h4>Checkpoint</h4><p>Why does the output include <code>addOp</code>, <code>mulOp</code> and <code>divOp</code> but no def called <code>errorStr</code>?</p><details><summary>Check your answer</summary><p><code>defvar</code> binds a value to a name. Only the three <code>def</code> declarations create concrete records.</p></details></div>
+</section>
+
+<section class="ch" id="tablegen-unary" data-lvl="p"><div class="tg-step"><a href="#/manual/tablegen">TableGen tutorial</a> · 11 of 18</div><h2>Unary operators and shifts</h2>
+<p>Use <code>!repr</code> to inspect a value as a string, <code>!logtwo</code> to take the base-two logarithm of a positive integer rounded down, and <code>!not</code> to invert a truth value. Any nonzero integer counts as true. Save <a href="#/manual/tablegen-setup">setup.td</a> in the same directory.</p>
+<p>The shifts take a second argument, the shift count. Use counts from 0 to 63. Both <code>!shl</code> and <code>!srl</code> fill with zeros. The arithmetic right shift <code>!sra</code> copies the sign bit, which explains the result for −8.</p>
+<figure class="code"><figcaption><span class="lang">TableGen</span><span class="cap">unaryops.td</span><button class="copy" type="button">Copy</button></figcaption><pre><code><span class="hp">#ifndef</span> <span class="ht">UNARYOPS</span>
+<span class="hp">#define</span> <span class="ht">UNARYOPS</span>
+
+<span class="hc">// Write include without a leading #.</span>
+<span class="hk">include</span> <span class="hs">"setup.td"</span>
+
+<span class="hk">def</span> <span class="ht">UnaryOps</span> {
+  <span class="hc">// !repr is for debugging. Formatting can vary between releases.</span>
+  <span class="hk">string</span> addOp_s = <span class="ho">!repr</span>(addOp);
+
+  <span class="hc">// Base 2 logarithm, rounded down</span>
+  <span class="hk">int</span> logtwo_v = <span class="ho">!logtwo</span>(<span class="hn">2</span>); <span class="hc">// 1</span>
+  <span class="hk">assert</span> <span class="ho">!eq</span>(logtwo_v, <span class="hn">1</span>), errorStr;
+
+  <span class="hc">// Use shift counts from 0 to 63 for 64-bit integers.</span>
+  <span class="hc">// Shift left</span>
+  <span class="hk">int</span> shl_v = <span class="ho">!shl</span>(<span class="hn">1</span>, <span class="hn">3</span>); <span class="hc">// 8</span>
+  <span class="hk">assert</span> <span class="ho">!eq</span>(shl_v, <span class="hn">8</span>), errorStr;
+
+  <span class="hc">// Shift Right Logical -&gt; srl</span>
+  <span class="hk">int</span> srl_v = <span class="ho">!srl</span>(<span class="hn">8</span>, <span class="hn">3</span>); <span class="hc">// 1</span>
+  <span class="hk">assert</span> <span class="ho">!eq</span>(srl_v, <span class="hn">1</span>), errorStr;
+
+  <span class="hc">// Shift Right Arithmetic -&gt; sra</span>
+  <span class="hk">int</span> sra_v = <span class="ho">!sra</span>(<span class="hn">-8</span>, <span class="hn">3</span>); <span class="hc">// -1</span>
+  <span class="hk">assert</span> <span class="ho">!eq</span>(sra_v, <span class="hn">-1</span>), errorStr;
+
+  <span class="hc">// !not(a)</span>
+  <span class="hk">bit</span> not_t = <span class="ho">!not</span>(<span class="hk">true</span>); <span class="hc">// 0</span>
+  <span class="hk">assert</span> <span class="ho">!eq</span>(not_t, <span class="hn">0</span>), errorStr;
+
+  <span class="hk">bit</span> not_f = <span class="ho">!not</span>(<span class="hk">false</span>); <span class="hc">// 1</span>
+  <span class="hk">assert</span> <span class="ho">!eq</span>(not_f, <span class="hn">1</span>), errorStr;
+
+  <span class="hc">// works on 0 and 1 like it would on true/false</span>
+  <span class="hk">bit</span> not_1 = <span class="ho">!not</span>(<span class="hn">1</span>); <span class="hc">// 0</span>
+  <span class="hk">assert</span> <span class="ho">!eq</span>(not_1, <span class="hn">0</span>), errorStr;
+
+  <span class="hc">// Any nonzero integer is true, including a negative one.</span>
+  <span class="hk">bit</span> not_2 = <span class="ho">!not</span>(<span class="hn">-2</span>);
+  <span class="hk">assert</span> <span class="ho">!eq</span>(not_2, <span class="hn">0</span>), errorStr;
+
+  <span class="hc">// !empty(a)</span>
+  <span class="hc">// Test a string, list or DAG. A DAG is empty if it has no arguments.</span>
+  <span class="hk">bit</span> empty_string = <span class="ho">!empty</span>(<span class="hs">""</span>);
+  <span class="hk">assert</span> empty_string, errorStr;
+
+  <span class="hc">// !size(a)</span>
+  <span class="hk">int</span> size_hello = <span class="ho">!size</span>(<span class="hs">"Hello, World!"</span>); <span class="hc">// 13</span>
+  <span class="hk">assert</span> <span class="ho">!eq</span>(size_hello, <span class="hn">13</span>), errorStr;
+
+  <span class="hk">int</span> size_list = <span class="ho">!size</span>([<span class="hn">1</span>, <span class="hn">2</span>, <span class="hn">3</span>]); <span class="hc">// 3</span>
+  <span class="hk">assert</span> <span class="ho">!eq</span>(size_list, <span class="hn">3</span>), errorStr;
+}
+
+<span class="hp">#endif</span> <span class="hc">// UNARYOPS</span></code></pre></figure>
+<p>For strings and lists, <code>!empty</code> tests for zero length and <code>!size</code> returns the length. On a DAG these operators count only the arguments.</p>
+<div class="note">Use <code>!repr</code> for debugging. Its formatting can change across LLVM versions. A few later examples check the printed form for illustration.</div>
+<div class="src"><h4>Read the source</h4><ul>
+<li><a class="sl" href="#/source/mlir/include/mlir/IR/AttrTypeBase.td?line=343" title="mlir/include/mlir/IR/AttrTypeBase.td — string cppAccessorType = !if(!empty(accessorType), type, accessorType);">AttrTypeBase.td:343</a> · When <code>!empty</code> finds no accessor type, the accessor uses the parameter type.</li>
+</ul></div>
+<div class="cp"><h4>Checkpoint</h4><p>Why do <code>!not(-2)</code> and <code>!not(true)</code> give the same answer?</p><details><summary>Check your answer</summary><p>Both operands count as true, so both calls return 0.</p></details></div>
+</section>
+
+<section class="ch" id="tablegen-binary" data-lvl="p"><div class="tg-step"><a href="#/manual/tablegen">TableGen tutorial</a> · 12 of 18</div><h2>Binary operators and comparisons</h2>
+<p>Arithmetic expressions can supply field values or appear inside assertions. Both <code>!add</code> and <code>!mul</code> accept two or more arguments. For <code>!sub</code> and <code>!div</code>, the order of the two arguments matters. Save <a href="#/manual/tablegen-setup">setup.td</a> in the same directory.</p>
+<figure class="code"><figcaption><span class="lang">TableGen</span><span class="cap">binaryops.td</span><button class="copy" type="button">Copy</button></figcaption><pre><code><span class="hp">#ifndef</span> <span class="ht">BINARYOPS</span>
+<span class="hp">#define</span> <span class="ht">BINARYOPS</span>
+
+<span class="hk">include</span> <span class="hs">"setup.td"</span>
+
+<span class="hk">def</span> <span class="ht">BinaryOps</span> {
+  <span class="hc">// !add and !mul take two or more operands.</span>
+  <span class="hk">int</span> add_v = <span class="ho">!add</span>(<span class="hn">10</span>, <span class="hn">50</span>, <span class="hn">-59</span>);  <span class="hc">// 1</span>
+  <span class="hk">assert</span> <span class="ho">!eq</span>(add_v, <span class="hn">1</span>), errorStr;
+
+  <span class="hc">// !sub and !div take exactly two operands.</span>
+  <span class="hk">int</span> sub_v = <span class="ho">!sub</span>(<span class="hn">100</span>, <span class="hn">99</span>); <span class="hc">// 1</span>
+  <span class="hk">assert</span> <span class="ho">!eq</span>(sub_v, <span class="hn">1</span>), errorStr;
+
+  <span class="hk">int</span> mul_v = <span class="ho">!mul</span>(<span class="hn">2</span>, <span class="hn">3</span>, <span class="hn">4</span>); <span class="hc">// 24</span>
+  <span class="hk">assert</span> <span class="ho">!eq</span>(mul_v, <span class="hn">24</span>), errorStr;
+
+  <span class="hk">int</span> div_v = <span class="ho">!div</span>(<span class="hn">100</span>, <span class="hn">100</span>);
+  <span class="hk">assert</span> <span class="ho">!eq</span>(div_v, <span class="hn">1</span>), errorStr;
+
+  <span class="hc">// Comparisons</span>
+  <span class="hk">bit</span> eq_v = <span class="ho">!eq</span>(<span class="hn">10</span>, <span class="hn">10</span>); <span class="hc">// true, converted to 1</span>
+  <span class="hk">assert</span> eq_v, errorStr;
+
+  <span class="hk">bit</span> ne_v = <span class="ho">!ne</span>(<span class="hn">10</span>, <span class="hn">11</span>); <span class="hc">// 1</span>
+  <span class="hk">assert</span> ne_v, errorStr;
+
+  <span class="hk">bit</span> gt_v = <span class="ho">!gt</span>(<span class="hn">11</span>, <span class="hn">10</span>); <span class="hc">// 1</span>
+  <span class="hk">assert</span> gt_v, errorStr;
+
+  <span class="hk">bit</span> ge_v = <span class="ho">!ge</span>(<span class="hn">11</span>, <span class="hn">10</span>); <span class="hc">// 1</span>
+  <span class="hk">assert</span> ge_v, errorStr;
+
+  <span class="hk">bit</span> lt_v = <span class="ho">!lt</span>(<span class="hn">10</span>, <span class="hn">11</span>); <span class="hc">// 1</span>
+  <span class="hk">assert</span> lt_v, errorStr;
+
+  <span class="hk">bit</span> le_v = <span class="ho">!le</span>(<span class="hn">10</span>, <span class="hn">11</span>); <span class="hc">// 1</span>
+  <span class="hk">assert</span> le_v, errorStr;
+
+  <span class="hc">// Bitwise operators applied to bit values</span>
+  <span class="hk">bit</span> and_v = <span class="ho">!and</span>(<span class="hk">true</span>, <span class="hk">true</span>, <span class="hk">true</span>); <span class="hc">// 1</span>
+  <span class="hk">assert</span> and_v, errorStr;
+
+  <span class="hk">bit</span> or_v = <span class="ho">!or</span>(<span class="hk">false</span>, <span class="hk">false</span>, <span class="hk">false</span>, <span class="hk">true</span>); <span class="hc">// 1</span>
+  <span class="hk">assert</span> or_v, errorStr;
+
+  <span class="hk">bit</span> xor_v = <span class="ho">!xor</span>(<span class="hk">true</span>, <span class="hk">false</span>, <span class="hk">false</span>, <span class="hk">false</span>, <span class="hk">false</span>); <span class="hc">// 1</span>
+  <span class="hk">assert</span> xor_v, errorStr;
+}
+
+<span class="hp">#endif</span> <span class="hc">// BINARYOPS</span></code></pre></figure>
+<p>The six comparisons yield a bit. Read <code>!eq</code> as “equal” and <code>!ne</code> as “unequal.” The operators <code>!and</code>, <code>!or</code> and <code>!xor</code> combine values bit by bit. On Boolean inputs, XOR is true when an odd number of its inputs are true.</p>
+<div class="src"><h4>Read the source</h4><ul>
+<li><a class="sl" href="#/source/mlir/include/mlir/IR/CommonTypeConstraints.td?line=636" title="mlir/include/mlir/IR/CommonTypeConstraints.td — int ret = !if(!lt(value, 0),">CommonTypeConstraints.td:636</a> · <code>NormalizeIndex</code> uses <code>!lt</code> to choose between subtraction and addition.</li>
+</ul></div>
+<div class="cp"><h4>Checkpoint</h4><p>What does <code>!xor(true, true, false)</code> return?</p><details><summary>Check your answer</summary><p>It returns 0. The two set bits cancel each other.</p></details></div>
+</section>
+
+<section class="ch" id="tablegen-strings" data-lvl="p"><div class="tg-step"><a href="#/manual/tablegen">TableGen tutorial</a> · 13 of 18</div><h2>String operators</h2>
+<p>Use <code>!strconcat</code> to join strings, <code>!subst</code> to replace every occurrence of a substring, and <code>!tolower</code> or <code>!toupper</code> to change case. Save <a href="#/manual/tablegen-setup">setup.td</a> in the same directory.</p>
+<figure class="code"><figcaption><span class="lang">TableGen</span><span class="cap">stringops.td</span><button class="copy" type="button">Copy</button></figcaption><pre><code><span class="hp">#ifndef</span> <span class="ht">STRINGOPS</span>
+<span class="hp">#define</span> <span class="ht">STRINGOPS</span>
+
+<span class="hk">include</span> <span class="hs">"setup.td"</span>
+
+<span class="hk">def</span> <span class="ht">StringOps</span> {
+  <span class="hc">// !strconcat(str1, str2, ...)</span>
+  <span class="hk">string</span> str_c = <span class="ho">!strconcat</span>(<span class="hs">"Hello, "</span>, <span class="hs">"World!"</span>); <span class="hc">// "Hello, World!"</span>
+  <span class="hk">assert</span> <span class="ho">!eq</span>(str_c, <span class="hs">"Hello, World!"</span>), errorStr;
+
+  <span class="hc">// !subst(target, repl, value)</span>
+  <span class="hc">// replace target with repl in value</span>
+  <span class="hk">string</span> str_s = <span class="ho">!subst</span>(<span class="hs">"World"</span>, <span class="hs">"Universe"</span>, <span class="hs">"Hello World World!"</span>);
+  <span class="hk">assert</span> <span class="ho">!eq</span>(str_s, <span class="hs">"Hello Universe Universe!"</span>), errorStr;
+
+  <span class="hc">// !tolower(a)</span>
+  <span class="hk">string</span> str_t = <span class="ho">!tolower</span>(<span class="hs">"Hello World"</span>); <span class="hc">// "hello world"</span>
+  <span class="hk">assert</span> <span class="ho">!eq</span>(str_t, <span class="hs">"hello world"</span>), errorStr;
+
+  <span class="hc">// !toupper(a)</span>
+  <span class="hk">string</span> str_u = <span class="ho">!toupper</span>(<span class="hs">"Hello World"</span>); <span class="hc">// "HELLO WORLD"</span>
+  <span class="hk">assert</span> <span class="ho">!eq</span>(str_u, <span class="hs">"HELLO WORLD"</span>), errorStr;
+
+  <span class="hc">// !find(string1, string2[, start])</span>
+  <span class="hk">int</span> index1 = <span class="ho">!find</span>(<span class="hs">"Hello World"</span>, <span class="hs">"World"</span>); <span class="hc">// 6</span>
+  <span class="hk">assert</span> <span class="ho">!eq</span>(index1, <span class="hn">6</span>), errorStr;
+
+  <span class="hk">int</span> index2 = <span class="ho">!find</span>(<span class="hs">"Hello World"</span>, <span class="hs">"World"</span>, <span class="hn">6</span>); <span class="hc">// 6</span>
+  <span class="hk">assert</span> <span class="ho">!eq</span>(index2, <span class="hn">6</span>), errorStr;
+
+  <span class="hk">int</span> index3 = <span class="ho">!find</span>(<span class="hs">"Hello World"</span>, <span class="hs">"World"</span>, <span class="hn">7</span>); <span class="hc">// -1</span>
+  <span class="hk">assert</span> <span class="ho">!eq</span>(index3, <span class="hn">-1</span>), errorStr;
+}
+
+<span class="hp">#endif</span> <span class="hc">// STRINGOPS</span></code></pre></figure>
+<p>The optional third argument to <code>!find</code> is a zero-based starting position. The word <code>"World"</code> begins at index 6. Starting the search at 6 finds it, while starting at 7 misses it and returns −1.</p>
+<div class="src"><h4>Read the source</h4><ul>
+<li><a class="sl" href="#/source/mlir/include/mlir/IR/Utils.td?line=74" title="mlir/include/mlir/IR/Utils.td — !toupper(!substr(str, 0, 1)) # !substr(str, 1),">Utils.td:74</a> · This helper capitalizes the first character with <code>!toupper</code> and appends the rest of the string.</li>
+</ul></div>
+<div class="cp"><h4>Checkpoint</h4><p>What does <code>!find("add.add", "add", 1)</code> return?</p><details><summary>Check your answer</summary><p>It returns 4. Starting at 1 skips the match at 0, and the second occurrence begins immediately after the dot.</p></details></div>
+</section>
+
+<section class="ch" id="tablegen-lists" data-lvl="p"><div class="tg-step"><a href="#/manual/tablegen">TableGen tutorial</a> · 14 of 18</div><h2>List operators</h2>
+<p>Start with two lists and follow the assertions as they build larger lists, remove elements and compute a single value. Save <a href="#/manual/tablegen-setup">setup.td</a> in the same directory.</p>
+<ul>
+<li><code>!listconcat</code> joins lists. <code>!listremove</code> drops elements found in the second list. <code>!head</code> selects the first element and <code>!tail</code> returns the rest.</li>
+<li><code>!listsplat</code> repeats a value. <code>!range</code> excludes the end point and can count backwards. Passing it a list produces the valid indices for that list.</li>
+<li><code>!foreach</code> transforms each element. <code>!filter</code> keeps the ones satisfying a predicate. <code>!foldl</code> carries an accumulator from left to right.</li>
+</ul>
+<figure class="code"><figcaption><span class="lang">TableGen</span><span class="cap">listops.td</span><button class="copy" type="button">Copy</button></figcaption><pre><code><span class="hp">#ifndef</span> <span class="ht">LISTOPS</span>
+<span class="hp">#define</span> <span class="ht">LISTOPS</span>
+
+<span class="hk">include</span> <span class="hs">"setup.td"</span>
+
+<span class="hk">def</span> <span class="ht">ListOps</span> {
+  <span class="hc">// Lists and related operations</span>
+  <span class="hk">list</span>&lt;<span class="hk">int</span>&gt; lst_1 = [<span class="hn">10</span>, <span class="hn">20</span>];
+  <span class="hk">list</span>&lt;<span class="hk">int</span>&gt; lst_2 = [<span class="hn">30</span>, <span class="hn">40</span>];
+
+  <span class="hc">// Concatenate two or more lists.</span>
+  <span class="hk">list</span>&lt;<span class="hk">int</span>&gt; lst_c = <span class="ho">!listconcat</span>(lst_1, lst_2); <span class="hc">// [10, 20, 30, 40]</span>
+  <span class="hk">assert</span> <span class="ho">!eq</span>(<span class="ho">!repr</span>(lst_c), <span class="hs">"[10, 20, 30, 40]"</span>), errorStr;
+
+  <span class="hc">// !listremove(list1, list2) // remove elements of list2 from list1</span>
+  <span class="hk">list</span>&lt;<span class="hk">int</span>&gt; lst_r = <span class="ho">!listremove</span>(lst_c, lst_2); <span class="hc">// [10, 20]</span>
+  <span class="hk">assert</span> <span class="ho">!eq</span>(<span class="ho">!repr</span>(lst_r), <span class="hs">"[10, 20]"</span>), errorStr;
+
+  <span class="hc">// !head returns the first element.</span>
+  <span class="hk">int</span> h = <span class="ho">!head</span>(lst_c); <span class="hc">// 10</span>
+  <span class="hk">assert</span> <span class="ho">!eq</span>(h, <span class="hn">10</span>), errorStr;
+
+  <span class="hc">// !tail returns the remaining elements.</span>
+  <span class="hk">list</span>&lt;<span class="hk">int</span>&gt; t = <span class="ho">!tail</span>(lst_c); <span class="hc">// [20, 30, 40]</span>
+  <span class="hk">assert</span> <span class="ho">!eq</span>(<span class="ho">!repr</span>(t), <span class="hs">"[20, 30, 40]"</span>), errorStr;
+
+  <span class="hc">// Repeat a value to fill a list.</span>
+  <span class="hk">list</span>&lt;<span class="hk">int</span>&gt; lst_s = <span class="ho">!listsplat</span>(<span class="hn">1</span>, <span class="hn">3</span>); <span class="hc">// [1, 1, 1]</span>
+  <span class="hk">assert</span> <span class="ho">!eq</span>(<span class="ho">!repr</span>(lst_s), <span class="hs">"[1, 1, 1]"</span>), errorStr;
+
+  <span class="hc">// !foreach(var, sequence, expr)</span>
+  <span class="hk">list</span>&lt;<span class="hk">int</span>&gt; foreach_v = <span class="ho">!foreach</span>(px, [<span class="hn">1</span>,<span class="hn">2</span>,<span class="hn">3</span>], <span class="ho">!mul</span>(px,<span class="hn">2</span>)); <span class="hc">// [2, 4, 6]</span>
+  <span class="hk">assert</span> <span class="ho">!eq</span>(<span class="ho">!repr</span>(foreach_v), <span class="hs">"[2, 4, 6]"</span>), errorStr;
+
+  <span class="hc">// !range([start,] end [, step]) excludes the end value.</span>
+  <span class="hk">list</span>&lt;<span class="hk">int</span>&gt; r1 = <span class="ho">!range</span>(<span class="hn">4</span>); <span class="hc">// == !range(0, 4, 1) == [0, 1, 2, 3]</span>
+  <span class="hk">assert</span> <span class="ho">!eq</span>(<span class="ho">!repr</span>(r1), <span class="hs">"[0, 1, 2, 3]"</span>), errorStr;
+
+  <span class="hk">list</span>&lt;<span class="hk">int</span>&gt; r2 = <span class="ho">!range</span>(<span class="hn">1</span>, <span class="hn">4</span>); <span class="hc">// !range(1, 4, 1) == [1, 2, 3]</span>
+  <span class="hk">assert</span> <span class="ho">!eq</span>(<span class="ho">!repr</span>(r2), <span class="hs">"[1, 2, 3]"</span>), errorStr;
+
+  <span class="hk">list</span>&lt;<span class="hk">int</span>&gt; r3 = <span class="ho">!range</span>(<span class="hn">0</span>, <span class="hn">4</span>, <span class="hn">2</span>); <span class="hc">// [0, 2]</span>
+  <span class="hk">assert</span> <span class="ho">!eq</span>(<span class="ho">!repr</span>(r3), <span class="hs">"[0, 2]"</span>), errorStr;
+
+  <span class="hk">list</span>&lt;<span class="hk">int</span>&gt; r4 = <span class="ho">!range</span>(<span class="hn">4</span>, <span class="hn">1</span>, <span class="hn">-2</span>); <span class="hc">// [4, 2]</span>
+  <span class="hk">assert</span> <span class="ho">!eq</span>(<span class="ho">!repr</span>(r4), <span class="hs">"[4, 2]"</span>), errorStr;
+
+  <span class="hk">list</span>&lt;<span class="hk">int</span>&gt; r5 = <span class="ho">!range</span>(<span class="hn">0</span>, <span class="hn">4</span>, <span class="hn">-1</span>); <span class="hc">// []</span>
+  <span class="hk">assert</span> <span class="ho">!eq</span>(<span class="ho">!repr</span>(r5), <span class="hs">"[]"</span>), errorStr;
+
+  <span class="hk">list</span>&lt;<span class="hk">int</span>&gt; r6 = <span class="ho">!range</span>(<span class="hn">4</span>, <span class="hn">0</span>, <span class="hn">1</span>); <span class="hc">// []</span>
+  <span class="hk">assert</span> <span class="ho">!eq</span>(<span class="ho">!repr</span>(r6), <span class="hs">"[]"</span>), errorStr;
+
+  <span class="hc">// !foldl(init, list, acc, var, expr)</span>
+  <span class="hc">// Fold from left to right.</span>
+  <span class="hk">int</span> sum_v = <span class="ho">!foldl</span>(<span class="hn">0</span>, [<span class="hn">1</span>, <span class="hn">1</span>, <span class="hn">1</span>, <span class="hn">1</span>], total, rec, <span class="ho">!add</span>(total, rec)); <span class="hc">// 4</span>
+  <span class="hk">assert</span> <span class="ho">!eq</span>(sum_v, <span class="hn">4</span>), errorStr;
+
+  <span class="hk">string</span> op_string = <span class="ho">!foldl</span>(<span class="hs">""</span>,
+    [addOp, mulOp, divOp], str, op,
+    <span class="ho">!strconcat</span>(str, <span class="hs">", "</span>, op.name)); <span class="hc">// ", add, mul, div"</span>
+  <span class="hk">assert</span> <span class="ho">!eq</span>(op_string, <span class="hs">", add, mul, div"</span>), errorStr;
+
+  <span class="hc">// !filter(var, list, predicate)</span>
+  <span class="hc">// var is how you reference the list item in the predicate.</span>
+  <span class="hk">list</span>&lt;<span class="hk">int</span>&gt; filteredList = <span class="ho">!filter</span>(x, [<span class="hn">1</span>, <span class="hn">2</span>, <span class="hn">3</span>, <span class="hn">4</span>, <span class="hn">5</span>, <span class="hn">6</span>], <span class="ho">!eq</span>(x, <span class="hn">3</span>)); <span class="hc">// [3]</span>
+  <span class="hk">assert</span> <span class="ho">!eq</span>(<span class="ho">!repr</span>(filteredList), <span class="hs">"[3]"</span>), errorStr;
+
+  <span class="hk">list</span>&lt;<span class="ht">Op</span>&gt; filteredRecList =
+    <span class="ho">!filter</span>(op, [addOp, mulOp, divOp], <span class="ho">!eq</span>(op.name, <span class="hs">"add"</span>));
+  <span class="hk">assert</span> <span class="ho">!eq</span>(filteredRecList[<span class="hn">0</span>], addOp), errorStr;
+
+  <span class="hk">assert</span> <span class="ho">!empty</span>([]&lt;<span class="hk">int</span>&gt;), errorStr;
+  <span class="hk">assert</span> <span class="ho">!empty</span>(r5), errorStr;
+  <span class="hk">assert</span> <span class="ho">!empty</span>(r6), errorStr;
+
+  <span class="hc">// !range(list) == !range(0, !size(list))</span>
+  <span class="hk">list</span>&lt;<span class="hk">int</span>&gt; charIndices = <span class="ho">!range</span>([<span class="hs">"a"</span>,<span class="hs">"b"</span>,<span class="hs">"c"</span>]); <span class="hc">// [0, 1, 2]</span>
+  <span class="hk">assert</span> <span class="ho">!eq</span>(<span class="ho">!repr</span>(charIndices), <span class="hs">"[0, 1, 2]"</span>), errorStr;
+}
+
+<span class="hp">#endif</span> <span class="hc">// LISTOPS</span></code></pre></figure>
+<h3>Trace a fold</h3>
+<p>In the second fold the accumulator starts at <code>""</code>. The first step appends <code>", "</code> and <code>addOp.name</code>, giving <code>", add"</code>. Two more steps produce <code>", add, mul, div"</code>. The leading comma comes from running the same expression on the first element as on every later one.</p>
+<div class="src"><h4>Read the source</h4><ul>
+<li><a class="sl" href="#/source/mlir/include/mlir/Dialect/OpenMP/OpenMPOpBase.td?line=195" title="mlir/include/mlir/Dialect/OpenMP/OpenMPOpBase.td — !filter(clause, clauses, !not(clause.ignoreArgs));">OpenMPOpBase.td:195</a> · OpenMP filters clauses, extracts their arguments with <code>!foreach</code> and combines them with <code>!foldl</code>.</li>
+</ul></div>
+<div class="cp"><h4>Checkpoint</h4><p>Why are both <code>!range(0, 4, -1)</code> and <code>!range(4, 0, 1)</code> empty?</p><details><summary>Check your answer</summary><p>In each case the step points away from the exclusive end. Reversing the sign of the step gives a nonempty sequence.</p></details></div>
+</section>
+
+<section class="ch" id="tablegen-subst" data-lvl="p"><div class="tg-step"><a href="#/manual/tablegen">TableGen tutorial</a> · 15 of 18</div><h2>Record substitution with !subst</h2>
+<p>With strings, <code>!subst(target, replacement, value)</code> searches for substrings. With records it tests whether <code>value</code> denotes the target record. In that case the result is the replacement. Otherwise it returns the original value.</p>
+<figure class="code"><figcaption><span class="lang">TableGen</span><span class="cap">subst.td</span><button class="copy" type="button">Copy</button></figcaption><pre><code><span class="hc">// Define three test records, R1, R2, and R3</span>
+<span class="hk">class</span> <span class="ht">C</span> {
+}
+
+<span class="hk">def</span> <span class="ht">R1</span> : <span class="ht">C</span> {
+}
+
+<span class="hk">def</span> <span class="ht">R2</span> : <span class="ht">C</span> {
+}
+
+<span class="hk">def</span> <span class="ht">R3</span> : <span class="ht">C</span> {
+}
+
+<span class="hc">// !subst(target, replacement, value) compares the whole record.</span>
+<span class="hk">def</span> <span class="ht">R4</span> : <span class="ht">C</span> {
+  <span class="ht">C</span> result = <span class="ho">!subst</span>(<span class="ht">R1</span>, <span class="ht">R2</span>, <span class="ht">R1</span>);          <span class="hc">// R1 matches, so return R2.</span>
+  <span class="ht">C</span> no_substitution = <span class="ho">!subst</span>(<span class="ht">R1</span>, <span class="ht">R2</span>, <span class="ht">R3</span>); <span class="hc">// R3 differs, so keep R3.</span>
+}</code></pre></figure>
+<p>Inspect <code>R4</code> in the output. The field <code>result</code> refers to <code>R2</code>, and <code>no_substitution</code> refers to <code>R3</code>. All three input records inherit from <code>C</code> and have the same fields, yet they remain distinct records.</p>
+<div class="src"><h4>Read the source</h4><ul>
+<li><a class="sl" href="#/source/mlir/include/mlir/Dialect/ArmNeon/ArmNeon.td?line=47" title="mlir/include/mlir/Dialect/ArmNeon/ArmNeon.td — /*enumName=*/&quot;aarch64_neon_&quot; # !subst(&quot;.&quot;, &quot;_&quot;, mnemonic),">ArmNeon.td:47</a> · Compare the string form of <code>!subst</code> here. It replaces dots in an intrinsic mnemonic with underscores.</li>
+</ul></div>
+<div class="cp"><h4>Checkpoint</h4><p>What would <code>!subst(R3, R1, R2)</code> return?</p><details><summary>Check your answer</summary><p>It returns <code>R2</code>. The value differs from the target <code>R3</code>, so the replacement is never selected.</p></details></div>
+</section>
+
+<section class="ch" id="tablegen-dags" data-lvl="p"><div class="tg-step"><a href="#/manual/tablegen">TableGen tutorial</a> · 16 of 18</div><h2>DAG operators</h2>
+<p>A directed acyclic graph (DAG) can represent an expression. Each TableGen <code>dag</code> has an operator and zero or more arguments. An argument can itself be a DAG. In the expression below, the root adds the results of two multiplications. This tree is one simple kind of DAG.</p>
+<figure class="tg-expression"><img width="437" height="288" alt="An add node takes two mul nodes. The left multiplies 10 by 20 and the right multiplies 30 by 40." src="data:image/png;base64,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"><figcaption><code>(addOp (mulOp 10, 20), (mulOp 30, 40))</code></figcaption></figure>
+<p>MLIR uses DAGs for declarations such as <code>(ins I32:$lhs, I32:$rhs)</code>. Here <code>ins</code> is the operator, <code>I32</code> is the value of each argument, and <code>lhs</code> and <code>rhs</code> are the argument names. You will often read this notation in ODS without needing to manipulate DAGs yourself.</p>
+<h3>Build, inspect and combine nodes</h3>
+<p>The example starts with a single addition. <code>!dag</code> pairs a list of values with a list of names. Use <code>!getdagarg&lt;int&gt;</code> to look up a value by name or by index. Each setter returns a new DAG, so you can still inspect the original. Save <a href="#/manual/tablegen-setup">setup.td</a> in the same directory.</p>
+<figure class="code"><figcaption><span class="lang">TableGen</span><span class="cap">dagops.td</span><button class="copy" type="button">Copy</button></figcaption><pre><code><span class="hp">#ifndef</span> <span class="ht">DAGOPS</span>
+<span class="hp">#define</span> <span class="ht">DAGOPS</span>
+
+<span class="hk">include</span> <span class="hs">"setup.td"</span>
+
+<span class="hk">def</span> <span class="ht">DagOps</span> {
+  <span class="hc">// !dag(operator, args, argNames) - creates a dag</span>
+  <span class="hk">dag</span> binOp1 = <span class="ho">!dag</span>(addOp, [<span class="hn">10</span>, <span class="hn">20</span>], [<span class="hs">"op1"</span>, <span class="hs">"op2"</span>]); <span class="hc">// (addOp 10:$op1, 20:$op2)</span>
+
+  <span class="hc">// !eq cannot compare DAGs directly. Check the printed form here.</span>
+  <span class="hk">assert</span> <span class="ho">!eq</span>(<span class="ho">!repr</span>(binOp1), <span class="hs">"(addOp 10:$op1, 20:$op2)"</span>), errorStr;
+
+  <span class="hc">// Look up an argument by name or zero-based index.</span>
+  <span class="hk">int</span> op1_v = <span class="ho">!getdagarg</span>&lt;<span class="hk">int</span>&gt;(binOp1, <span class="hs">"op1"</span>); <span class="hc">// 10</span>
+  <span class="hk">assert</span> <span class="ho">!eq</span>(op1_v, <span class="hn">10</span>), errorStr;
+
+  <span class="hk">int</span> op2_v = <span class="ho">!getdagarg</span>&lt;<span class="hk">int</span>&gt;(binOp1, <span class="hn">1</span>); <span class="hc">// 20</span>
+  <span class="hk">assert</span> <span class="ho">!eq</span>(op2_v, <span class="hn">20</span>), errorStr;
+
+  <span class="hc">// !setdagname returns a new DAG with an argument renamed.</span>
+  <span class="hk">dag</span> binOp2 = <span class="ho">!setdagname</span>(binOp1, <span class="hs">"op2"</span>, <span class="hs">"op3"</span>); <span class="hc">// (addOp 10:$op1, 20:$op3)</span>
+  <span class="hk">assert</span> <span class="ho">!eq</span>(<span class="ho">!repr</span>(binOp2), <span class="hs">"(addOp 10:$op1, 20:$op3)"</span>), errorStr;
+
+  <span class="hc">// !setdagarg returns a new DAG with an argument changed.</span>
+  <span class="hk">dag</span> binOp3 = <span class="ho">!setdagarg</span>(binOp2, <span class="hn">0</span>, <span class="hn">20</span>); <span class="hc">// (addOp 20:$op1, 20:$op3)</span>
+  <span class="hk">assert</span> <span class="ho">!eq</span>(<span class="ho">!repr</span>(binOp3), <span class="hs">"(addOp 20:$op1, 20:$op3)"</span>), errorStr;
+
+  <span class="hc">// !setdagop returns a new DAG with an operator changed.</span>
+  <span class="hk">dag</span> binOp4 = <span class="ho">!setdagop</span>(binOp3, mulOp); <span class="hc">// (mulOp 20:$op1, 20:$op3)</span>
+  <span class="hk">assert</span> <span class="ho">!eq</span>(<span class="ho">!repr</span>(binOp4), <span class="hs">"(mulOp 20:$op1, 20:$op3)"</span>), errorStr;
+
+  <span class="hc">// foreach applied to dags</span>
+  <span class="hk">list</span>&lt;<span class="hk">int</span>&gt; op1s = <span class="ho">!foreach</span>(dg, [binOp1, binOp3], <span class="ho">!getdagarg</span>&lt;<span class="hk">int</span>&gt;(dg, <span class="hs">"op1"</span>)); <span class="hc">// [10, 20]</span>
+  <span class="hk">assert</span> <span class="ho">!eq</span>(<span class="ho">!repr</span>(op1s), <span class="hs">"[10, 20]"</span>), errorStr;
+
+  <span class="hc">// !getdagop&lt;type&gt;(dag) - get the operator of a dag</span>
+  <span class="ht">Op</span> op = <span class="ho">!getdagop</span>&lt;<span class="ht">Op</span>&gt;(binOp1); <span class="hc">// addOp</span>
+  <span class="hk">assert</span> <span class="ho">!eq</span>(op, addOp), errorStr;
+
+  <span class="hc">// !con(dag1, dag2) - concatenate two dags</span>
+  <span class="hc">// Below we have:</span>
+  <span class="hc">// !con((addOp 10:$op1, 20:$op2), (addOp 20:$op1, 20:$op3))</span>
+  <span class="hk">dag</span> combinedOps = <span class="ho">!con</span>(binOp1, binOp3);
+  <span class="hc">// NOTE: Since both dags have $op1, we have two $op1 nodes.</span>
+  <span class="hk">assert</span> <span class="ho">!eq</span>(<span class="ho">!repr</span>(combinedOps),
+             <span class="hs">"(addOp 10:$op1, 20:$op2, 20:$op1, 20:$op3)"</span>), errorStr;
+  <span class="hc">// A lookup by name returns the first matching argument.</span>
+  <span class="hk">int</span> combined_op_v = <span class="ho">!getdagarg</span>&lt;<span class="hk">int</span>&gt;(combinedOps, <span class="hs">"op1"</span>); <span class="hc">// 10</span>
+  <span class="hk">assert</span> <span class="ho">!eq</span>(combined_op_v, <span class="hn">10</span>), errorStr;
+
+  <span class="hc">// !getdagname(dag,index) - get the name of an argument</span>
+  <span class="hk">string</span> name_v = <span class="ho">!getdagname</span>(binOp1, <span class="hn">0</span>); <span class="hc">// "op1"</span>
+  <span class="hk">assert</span> <span class="ho">!eq</span>(name_v, <span class="hs">"op1"</span>), errorStr;
+
+  <span class="hc">// !size counts arguments.</span>
+  <span class="hk">int</span> size_v = <span class="ho">!size</span>(binOp1); <span class="hc">// 2</span>
+  <span class="hk">assert</span> <span class="ho">!eq</span>(size_v, <span class="hn">2</span>), errorStr;
+
+  <span class="hc">// A dag is considered empty if it has no arguments. The operator does not count.</span>
+  <span class="hk">bit</span> empty_f = <span class="ho">!empty</span>(binOp1); <span class="hc">// 0</span>
+  <span class="hk">assert</span> <span class="ho">!eq</span>(empty_f, <span class="hn">0</span>), errorStr;
+
+  <span class="hk">dag</span> emptyDag = <span class="ho">!dag</span>(addOp, []&lt;<span class="hk">int</span>&gt;, []&lt;<span class="hk">string</span>&gt;);
+  <span class="hk">bit</span> empty_t = <span class="ho">!empty</span>(emptyDag); <span class="hc">// 1</span>
+  <span class="hk">assert</span> empty_t, errorStr;
+
+  <span class="hc">// A string can be the operator of a DAG.</span>
+  <span class="hk">dag</span> binOp5 = <span class="ho">!dag</span>(<span class="hs">"myOp"</span>, [<span class="hn">10</span>, <span class="hn">20</span>], [<span class="hs">"op1"</span>, <span class="hs">"op2"</span>]);
+  <span class="hk">assert</span> <span class="ho">!eq</span>(<span class="ho">!repr</span>(binOp5), <span class="hs">"(\"myOp\" 10:$op1, 20:$op2)"</span>), errorStr;
+  <span class="hk">dag</span> binOp6 = <span class="ho">!dag</span>(<span class="hs">"myOp"</span>, [<span class="hn">10</span>, <span class="hn">20</span>], [<span class="hs">"op3"</span>, <span class="hs">"op4"</span>]);
+  <span class="hc">// !con requires a common record operator. Uncomment to see the diagnostic.</span>
+  <span class="hc">// dag combinedOps2 = !con(binOp5, binOp6);</span>
+}
+
+<span class="hp">#endif</span> <span class="hc">// DAGOPS</span></code></pre></figure>
+<h3>What survives concatenation?</h3>
+<p>Both <code>binOp1</code> and <code>binOp3</code> use the record <code>addOp</code>. The result of <code>!con</code> keeps all four arguments in order, including both named <code>op1</code>. Looking up that name returns the first value, 10. An index lets you access the other one.</p>
+<div class="note">A string can serve as the operator of a single DAG. For <code>!con</code>, the DAGs must share a record operator. Uncomment the last line to see why the two DAGs headed by <code>"myOp"</code> fail to resolve. The strings themselves compare equal.</div>
+<div class="src"><h4>Read the source</h4><ul>
+<li><a class="sl" href="#/source/mlir/include/mlir/Dialect/LLVMIR/LLVMIntrinsicOps.td?line=464" title="mlir/include/mlir/Dialect/LLVMIR/LLVMIntrinsicOps.td — dag regularArgs = !dag(ins, !listsplat(LLVM_Type, numArgs), !foreach(i, !range(numArgs), &quot;arg_&quot; #i));">LLVMIntrinsicOps.td:464</a> · The intrinsic builds an <code>ins</code> DAG with <code>!dag</code>, then joins it to attribute arguments with <code>!con</code>.</li>
+</ul></div>
+<div class="cp"><h4>Checkpoint</h4><p>What do <code>!size(emptyDag)</code> and <code>!empty(emptyDag)</code> produce when the operator is <code>addOp</code>?</p><details><summary>Check your answer</summary><p>They return 0 and 1 respectively. The operator contributes nothing to the argument count.</p></details></div>
+</section>
+
+<section class="ch" id="tablegen-paste" data-lvl="p"><div class="tg-step"><a href="#/manual/tablegen">TableGen tutorial</a> · 17 of 18</div><h2>The paste operator (#)</h2>
+<p>The paste operator <code>#</code> joins two lists, concatenates strings or constructs record names. The first definition pastes two bare identifiers to make <code>addop</code>. In the loop, <code>rec</code> contributes its spelling and <code>i</code> contributes its current value.</p>
+<figure class="code"><figcaption><span class="lang">TableGen</span><span class="cap">paste.td</span><button class="copy" type="button">Copy</button></figcaption><pre><code><span class="hk">defvar</span> errorStr = <span class="hs">"error"</span>;
+
+<span class="hk">class</span> cls&lt;<span class="hk">string</span> opName&gt; {
+  <span class="hc">// The paste operator can combine two lists</span>
+  <span class="hk">list</span>&lt;<span class="hk">int</span>&gt; lst = [<span class="hn">1</span>, <span class="hn">2</span>] <span class="hp">#</span> [<span class="hn">3</span>, <span class="hn">4</span>];
+  <span class="hc">// and concatenate two strings</span>
+  <span class="hk">string</span> name = <span class="hs">"my"</span> <span class="hp">#</span> opName; <span class="hc">// "myadd"</span>
+}
+
+<span class="hc">// Both bare identifiers contribute their spelling to the name.</span>
+<span class="hk">def</span> add <span class="hp">#</span> op : cls&lt;<span class="hs">"add"</span>&gt;{ }
+
+<span class="hc">// The loop variable contributes its current value.</span>
+<span class="hk">foreach</span> i = [<span class="hn">1</span>, <span class="hn">2</span>] <span class="hk">in</span> {
+  <span class="hk">def</span> rec <span class="hp">#</span> i { }
+}</code></pre></figure>
+<figure class="code"><figcaption><span class="lang">Output</span><span class="cap">llvm-tblgen paste.td</span><button class="copy" type="button">Copy</button></figcaption><pre><code>------------- <span class="ht">Classes</span> -----------------
+<span class="hk">class</span> cls&lt;<span class="hk">string</span> cls:opName = ?&gt; {
+  <span class="hk">list</span>&lt;<span class="hk">int</span>&gt; lst = [<span class="hn">1</span>, <span class="hn">2</span>, <span class="hn">3</span>, <span class="hn">4</span>];
+  <span class="hk">string</span> name = <span class="ho">!strconcat</span>(<span class="hs">"my"</span>, cls:opName);
+}
+------------- <span class="ht">Defs</span> -----------------
+<span class="hk">def</span> addop {     <span class="hc">// cls</span>
+  <span class="hk">list</span>&lt;<span class="hk">int</span>&gt; lst = [<span class="hn">1</span>, <span class="hn">2</span>, <span class="hn">3</span>, <span class="hn">4</span>];
+  <span class="hk">string</span> name = <span class="hs">"myadd"</span>;
+}
+<span class="hk">def</span> rec1 {
+}
+<span class="hk">def</span> rec2 {
+}</code></pre></figure>
+<h3>A global name on the right</h3>
+<p>Before running this second file, predict what the right-hand occurrence of <code>suffix</code> will contribute.</p>
+<figure class="code"><figcaption><span class="lang">TableGen</span><span class="cap">suffix.td</span><button class="copy" type="button">Copy</button></figcaption><pre><code><span class="hk">defvar</span> suffix = <span class="hs">"_string"</span>;
+
+<span class="hk">def</span> <span class="ht">PasteExample</span> {
+  <span class="hk">string</span> s = suffix <span class="hp">#</span> suffix;
+}</code></pre></figure>
+<figure class="code"><figcaption><span class="lang">Output</span><span class="cap">llvm-tblgen suffix.td</span><button class="copy" type="button">Copy</button></figcaption><pre><code>------------- <span class="ht">Classes</span> -----------------
+------------- <span class="ht">Defs</span> -----------------
+<span class="hk">def</span> <span class="ht">PasteExample</span> {
+  <span class="hk">string</span> s = <span class="hs">"_stringsuffix"</span>;
+}</code></pre></figure>
+<p>The left side evaluates to <code>"_string"</code>. On the right side of the paste, TableGen treats a global name as literal text, so it appends <code>"suffix"</code>. The earlier template parameter and loop variable follow different rules. Use <code>!strconcat(suffix, suffix)</code> to evaluate the global twice.</p>
+<div class="src"><h4>Read the source</h4><ul>
+<li><a class="sl" href="#/source/mlir/include/mlir/Dialect/LLVMIR/NVVMOps.td?line=279" title="mlir/include/mlir/Dialect/LLVMIR/NVVMOps.td — def NVVM_EnvReg # index # Op : NVVM_PureSpecialRegisterOp&lt;&quot;read.ptx.sreg.envreg&quot; # index&gt;;">NVVMOps.td:279</a> · The loop pastes the index into both the record name and the instruction mnemonic.</li>
+</ul></div>
+<div class="cp"><h4>Checkpoint</h4><p>What are the names produced by <code>foreach i = [3, 5] in { def Lane # i {} }</code>?</p><details><summary>Check your answer</summary><p>The loop variable supplies 3 and 5. The definitions are <code>Lane3</code> and <code>Lane5</code>.</p></details></div>
+</section>
+
+<section class="ch" id="tablegen-conclusion" data-lvl="p"><div class="tg-step"><a href="#/manual/tablegen">TableGen tutorial</a> · 18 of 18</div><h2>From TableGen to MLIR operations</h2>
+<p>You can now read the pieces of a real MLIR operation definition. The class supplies fields and defaults, the concrete definition specializes them, and the backend decides which C++ declarations, definitions and helpers to generate.</p>
+<h3>Follow one operation into generated C++</h3>
+<ol>
+<li>Open the MLIR test linked below. Find <code>NS_AOp</code> on line 21 and identify the mnemonic and the list of traits passed to <code>NS_Op</code>.</li>
+<li>Find the <code>ins</code> and <code>outs</code> DAGs. Predict the names of the accessors for the operands <code>$a</code> and <code>$b</code>.</li>
+<li>Compare your prediction with the checks for the generated <code>NS::AOp</code> class. The first lines of the test show which generators it runs.</li>
+</ol>
+<div class="src"><h4>Read the source</h4><ul>
+<li><a class="sl" href="#/source/mlir/test/mlir-tblgen/op-decl-and-defs.td?line=55" title="mlir/test/mlir-tblgen/op-decl-and-defs.td — // CHECK-LABEL: NS::AOp declarations">op-decl-and-defs.td:55</a> · Compare the C++ accessors checked here with the <code>NS_AOp</code> record on line 21.</li>
+</ul></div>
+<p>The tutorial stops at using existing backends. To apply these skills in your own dialect, continue to <a href="#/manual/ods-dialects">dialect declarations</a> and <a href="#/manual/ods-ops">defining operations in ODS</a>. The <a href="#/manual/tablegen">tutorial index</a> links to all the examples.</p>
+<div class="cp"><h4>Checkpoint</h4><p>Which tool prints the resolved records, and which emits the MLIR operation declarations?</p><details><summary>Check your answer</summary><p>With no backend option, <code>llvm-tblgen</code> prints the records. Use <code>mlir-tblgen -gen-op-decls</code> for declarations and <code>-gen-op-defs</code> for definitions.</p></details></div>
+</section>
+
 <!--PART II · Defining dialects-->
 <div class="parthead" role="heading" aria-level="2">Part II · Defining dialects</div>
 
 <section class="ch" id="ods-dialects" data-lvl="p"><h2>Dialects, the registry, extensions and lazy loading</h2>
 <p>A dialect is a C++ class deriving from <code>mlir::Dialect</code>. It names a namespace, registers its ops, types and attributes in <code>initialize()</code>, and optionally provides hooks: <code>materializeConstant</code> (for folding), <code>verifyOperationAttribute</code> (for discardable attributes in its namespace), type/attribute parsing and printing, and dialect interfaces.</p>
+<p>New to <code>.td</code> files? The <a href="#/manual/tablegen">TableGen tutorial</a> covers records, inheritance and operators with runnable examples.</p>
 <figure class="code"><figcaption><span class="lang">TableGen</span><span class="cap">MyDialect.td: the dialect declaration</span><button class="copy" type="button">Copy</button></figcaption><pre><code><span class="hk">def</span> <span class="ht">My_Dialect</span> : <span class="ht">Dialect</span> {
   <span class="hk">let</span> name = <span class="hs">&quot;my&quot;</span>;
   <span class="hk">let</span> cppNamespace = <span class="hs">&quot;::mlir::my&quot;</span>;
@@ -4040,6 +4888,7 @@ v.replaceUsesWithIf(newValue, [&amp;](<span class="ht">OpOperand</span> &amp;u) 
 
 <section class="ch" id="ods-ops" data-lvl="p"><h2>ODS: defining operations in TableGen</h2>
 <p>Operation Definition Specification (ODS) describes ops declaratively; <code>mlir-tblgen -gen-op-decls/-gen-op-defs</code> turns that into C++ classes with accessors, builders, verifiers and parsers. One record gives you the op class, its documentation, its constraints checking, and (with <code>assemblyFormat</code>) its syntax.</p>
+<p>To unpack this example, review <a href="#/manual/tablegen-templates">TableGen templates</a> for the base class and <a href="#/manual/tablegen-dags">DAG operators</a> for the <code>ins</code> and <code>outs</code> fields.</p>
 <figure class="code"><figcaption><span class="lang">TableGen</span><span class="cap">A realistic op definition</span><button class="copy" type="button">Copy</button></figcaption><pre><code><span class="hk">def</span> <span class="ht">My_SliceOp</span> : <span class="ht">My_Op</span>&lt;<span class="hs">&quot;slice&quot;</span>, [<span class="ht">Pure</span>, <span class="ht">AttrSizedOperandSegments</span>,
                                  <span class="ht">DeclareOpInterfaceMethods</span>&lt;<span class="ht">InferTypeOpInterface</span>&gt;]&gt; {
   <span class="hk">let</span> summary = <span class="hs">&quot;Take a strided slice of a tensor&quot;</span>;
@@ -6089,11 +6938,12 @@ const AtlasReference = (() => {
     "split-k-tiling": "d-linalg"
   };
   const index = [
-    {title:"Field Manual", type:"Reference", context:"69 chapters", url:"#/manual", text:"MLIR dialects and tools", glyph:"book"},
+    {title:"Field Manual", type:"Reference", context:chapters.length+" chapters", url:"#/manual", text:"MLIR dialects and tools", glyph:"book"},
     {title:"Core API", type:"Reference", context:"4,801 declarations", url:"#/api", text:"MLIR headers methods classes", glyph:"code-slash"}
   ];
   for (const section of chapters) {
-    index.push({title:chapterTitles.get(section.id), type:"Field Manual", context:"Chapter",
+    index.push({title:chapterTitles.get(section.id), type:"Field Manual",
+      context:section.id.startsWith("tablegen") ? "TableGen tutorial" : "Chapter",
       url:"#/manual/" + section.id, text:section.textContent, glyph:"book"});
   }
   for (const group of templates.api.content.querySelectorAll("article.hl")) {
@@ -6386,7 +7236,7 @@ showInt.addEventListener('change',()=>{if(current>=0)renderFile(current);search(
       window.scrollTo(0,0);
     }
   }
-  return {index, mount, reading};
+  return {index, mount, reading, chapterCount: chapters.length};
 })();
 
 // Decompress only the group containing the requested file.
@@ -6549,7 +7399,7 @@ const Atlas = (() => {
         <p>Work through MLIR from SSA to loop tiling. Explore dialects in the Field Manual and look up C++ declarations in the Core API.</p>
         <div class="hero-actions">${btn(cta,to,"lime","book")}${btn("Explore labs","#/labs","ghost-dark","terminal")}</div>
       </div><figure class="hero-art"><canvas data-art="hero" role="img" aria-label="Exploded view of a three-slice tensor with a three-by-three tile lifted from its top slice"></canvas><figcaption>tensor&lt;3x8x8xf32&gt;</figcaption></figure></section>
-      <div class="hero-meta"><span>${icon("collection")}4 modules</span><span>${icon("book")}${LESSONS.length} lessons</span><span>${icon("terminal")}4 interactive labs</span><a class="text-link" href="#/manual">69 Field Manual chapters</a><a class="text-link" href="#/api">4,801 API declarations</a><a class="text-link" href="#/source/">LLVM sources</a></div>
+      <div class="hero-meta"><span>${icon("collection")}4 modules</span><span>${icon("book")}${LESSONS.length} lessons</span><span>${icon("terminal")}4 interactive labs</span><a class="text-link" href="#/manual">${AtlasReference.chapterCount} Field Manual chapters</a><a class="text-link" href="#/api">4,801 API declarations</a><a class="text-link" href="#/source/">LLVM sources</a></div>
       <section class="section" aria-labelledby="curriculum-home"><div class="section-head"><div><h2 id="curriculum-home">The curriculum</h2><p>Follow the modules in order or start with a subject you want to explore.</p></div>${progress()}</div>
       <div class="card-grid">${MODULES.map(moduleCard).join("")}</div></section>
       <section class="section"><div class="section-head"><div><h2>Interactive labs</h2><p>Change the inputs and inspect the compiler decision that follows.</p></div><a class="text-link" href="#/labs">All labs</a></div><div class="lab-strip">${LABS.map(labTeaser).join("")}</div></section>
